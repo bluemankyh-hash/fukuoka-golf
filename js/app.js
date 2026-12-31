@@ -351,8 +351,8 @@ $('date').min=$('date2').min=iso(new Date);$('car').innerHTML='<option value="">
 $('cy').value='10,000';$('out').innerHTML=FO(OUT);$('back').innerHTML=FO(BACK);
 try{history.replaceState({v:'home',d:''},'')}catch(e){}
 draw();show();
-// 엔 환율: 무료 공개 자료를 하루 한 번 받아 온다. 실패하면 저장된 환율을 그대로 쓴다
-(async()=>{for(const u of['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.min.json','https://latest.currency-api.pages.dev/v1/currencies/jpy.min.json'])try{const q=await fetch(u);if(!q.ok)continue;const o=await q.json(),r=Math.round(o.jpy.krw*1e4)/100;if(!(r>300&&r<3000)||!/^\d{4}-\d\d-\d\d$/.test(o.date||''))continue;if(o.date>FX.d){FX={r,d:o.date};try{localStorage.setItem('fukuoka-fx',JSON.stringify(FX))}catch(e){}draw()}return}catch(e){}})();
+// 엔 환율: 열 때마다 무료 공개 자료 두 곳을 읽어 날짜가 더 새로운 값을 쓴다. 둘 다 실패하면 저장된 환율을 그대로 쓴다
+for(const u of['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.min.json','https://latest.currency-api.pages.dev/v1/currencies/jpy.min.json'])(async()=>{try{const q=await fetch(u);if(!q.ok)return;const o=await q.json(),r=Math.round(o.jpy.krw*1e4)/100;if(!(r>300&&r<3000)||!/^\d{4}-\d\d-\d\d$/.test(o.date||''))return;if(o.date>FX.d){FX={r,d:o.date};try{localStorage.setItem('fukuoka-fx',JSON.stringify(FX))}catch(e){}draw()}}catch(e){}})();
 
 // 여권: 사진은 이 브라우저 안에서만 읽고, 어디로도 보내지 않는다
 const PF=[['sur','성(영문)'],['giv','이름(영문)'],['no','여권번호'],['nat','국적'],['dob','생년월일'],['sex','성별'],['exp','만료일'],['job','직업'],['city','거주 도시']],PK='fukuoka-pass';
