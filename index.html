@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>후쿠오카 골프 4인</title>
+<meta name="description" content="후쿠오카 4인 골프 여행 플래너. 날짜, 골프장, 숙소, 맛집, 차량을 고르면 1인 금액과 4인 총액이 바로 계산되고 예약 사이트로 이동한다. 부산 출발 항공편, 시간대별 일정, 골프장 코스 설명, 전화와 사이트 예약 방법, 길안내, 일본 입국 등록 순서가 있다. 후쿠오카 골프장 항공사진이 첫 화면인 여행 견적, 골프 투어 일정표.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+<script src="lib/suncalc.js"></script><script defer src="lib/leaflet.js"></script><script defer src="lib/land.js"></script><script defer src="lib/qrcode.js"></script></head><body>
+<div id="app" class="home zero">
+<header class="head"><button id="mb" aria-label="메뉴" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button><h1 id="ttl"></h1><span class="n"><small>1인</small><span id="one2"></span></span><button id="sb" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button></header>
+
+<section class="view" id="v-home">
+<div class="hero"><img src="img/tower.jpg" alt="후쿠오카타워와 모모치 해변의 노을"><div><div><p>1인</p><b class="n big" id="one"></b></div><p class="al">4인<b class="n" id="all"></b></p></div></div>
+<div class="qk" id="qk"></div><div id="g3"></div>
+</section>
+
+<section class="view" id="v-cost" hidden><div class="tabs" id="tb-cost"></div>
+<div class="sc" data-p="cost-a"><div class="row fill"><button data-pre="low">알뜰</button><button data-pre="mid">추천</button><button data-pre="top">고급</button></div><div class="sum"><p>1인<br><b class="n" id="one3"></b></p><p>4인<br><b class="n" id="all3"></b></p></div><div id="bars"></div><div id="cmp"></div></div>
+<div class="sc" data-p="cost-b"><div class="set">
+<label>출발일<input type="date" id="date" min="2026-12-30" max="2028-12-28"></label>
+<label>일정<select id="nights"><option value="1">1박 2일</option><option value="2">2박 3일</option><option value="3">3박 4일</option></select></label>
+<label class="w2">가는 편(부산 출발)<select id="out"></select></label>
+<label class="w2">오는 편(부산 도착)<select id="back"></select></label>
+<label>골프장 이동<select id="car"></select></label>
+<label>공항 이동<select id="air"><option value="">미정</option><option value="bus">공항버스</option><option value="subway">지하철</option><option value="taxi">택시 2대</option></select></label>
+<label>항공 왕복 1인(원)<input type="number" inputmode="numeric" id="flight" min="0" step="100"></label>
+<label>렌탈클럽(명)<select id="clubs"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label><span>아침·점심 1인 하루(엔) <span class="kw" id="lunchw"></span></span><input type="number" inputmode="numeric" id="lunch" min="0" step="500"></label>
+<label><span>술·추가 1인 저녁(엔) <span class="kw" id="drinkw"></span></span><input type="number" inputmode="numeric" id="drink" min="0" step="500"></label>
+<label>환율(100엔)<button data-v="fx" id="fxb"></button></label>
+<button id="rs" class="w2">모두 비우기</button>
+</div></div></section>
+
+<section class="view" id="v-plan" hidden><div class="set ps"><label>출발일<input type="date" id="date2" data-m="date" max="2028-12-28"></label><label>일정<select id="nights2" data-m="nights"><option value="1">1박 2일</option><option value="2">2박 3일</option><option value="3">3박 4일</option></select></label></div><div class="tabs" id="tb-plan"></div><div id="days" style="display:contents"></div><div class="act" id="pa"><div class="row fill"><button id="pimg">사진으로 저장</button><button id="pics">달력에 넣기</button></div></div></section>
+<section class="view" id="v-way" hidden><div class="tabs" id="tb-way"></div><div class="sc wsc"><div id="ways"></div><div class="set" style="margin-top:14px"><label>공항 이동<select id="air2" data-m="air"></select></label><label>골프장 이동<select id="car2" data-m="car"></select></label></div></div></section>
+<section class="view" id="v-golf" hidden><div class="tabs" id="sort"><button data-sort="price">가격순</button><button data-sort="min">가까운순</button><button data-sort="star">평점순</button></div><div class="sc"><div class="pg" id="courses"></div></div></section>
+<section class="view" id="v-how" hidden><div class="tabs" id="tb-how"></div><div class="sc"><select id="hc" aria-label="골프장"></select><div id="hx"></div><div id="hows" style="margin-top:8px"></div></div></section>
+<section class="view" id="v-stay" hidden><div class="sc"><div class="pg" id="hotels"></div></div></section>
+<section class="view" id="v-food" hidden><div class="tabs" id="tb-food"></div><div class="sc" data-p="food-f"><div class="pg" id="foods"></div></div><div class="sc" data-p="food-b"><div class="pg" id="bars-l"></div></div></section>
+<section class="view" id="v-near" hidden><div class="tabs" id="tb-near"></div><div class="sc"><select id="nc" aria-label="기준"></select><div class="gr" id="ns" data-p="near-q"></div><div class="pg nr" id="shop" data-p="near-s"></div><div class="pg nr" id="see" data-p="near-t"></div></div></section>
+<section class="view" id="v-run" hidden><div class="sc"><div class="pg one" id="runs"></div></div></section>
+<section class="view" id="v-entry" hidden><div class="tabs" id="tb-entry"></div>
+<div class="sc st" data-p="entry-p"><div class="row fill" id="pi"></div><label class="btn go" style="position:relative;width:100%;margin-top:10px;min-height:48px">여권 사진으로 자동 입력<input type="file" id="pf-file" accept="image/*" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer"></label><p id="pm" class="mut" role="status" style="min-height:1.4em;margin-top:4px"></p><div id="pax"></div><div class="row fill" style="margin-top:10px"><button id="pall">전체 복사</button><button id="pdel">이 사람 지우기</button></div><p class="mut" style="margin-top:8px">이 기기에만 저장. 사진은 저장하지 않음</p></div>
+<div class="sc st" data-p="entry-w"><ol style="margin-top:-8px"><li>아래 버튼으로 일본 정부 공식 사이트 접속 (무료)</li><li>화면 위에서 언어를 한국어로 변경</li><li>이메일로 계정 만들고, 메일로 온 확인 코드 입력</li><li>본인 정보에 여권 내용 등록</li><li>입국 예정에 도착일, 항공편, 숙소 주소 입력</li><li>입국심사 및 세관신고 질문에 답하기</li><li>QR코드 표시를 눌러 화면 캡처</li></ol><a class="btn go" style="width:100%;min-height:52px" target="_blank" rel="noopener" href="https://www.vjw.digital.go.jp/">입국 등록 (Visit Japan Web)</a><h3 style="margin:16px 0 8px">4명 등록 확인</h3><div class="row fill" id="qr"></div></div>
+<div class="sc" data-p="entry-h" id="vj"></div>
+<div class="sc st" data-p="entry-a"><div class="wp" style="height:200px;margin-bottom:12px"><img src="img/airport.jpg" alt="후쿠오카공항 국제선"><h2>후쿠오카공항 국제선</h2></div><ol style="margin-top:-8px"><li>입국심사: 여권과 QR코드 제시, 지문과 얼굴 사진</li><li>수하물 찾기: 골프백은 대형 수하물 쪽도 확인</li><li>세관: QR코드 제시</li><li>입국장으로 나가기</li></ol><button data-v="way" style="width:100%;min-height:52px">가는 길</button></div></section>
+<section class="view" id="v-book" hidden><div class="sc"><div class="row" style="justify-content:space-between"><b class="n" id="done" style="font-size:28px"></b><button id="copy">일정·금액 복사</button></div><div id="books"></div></div></section>
+<section class="view" id="v-fx" hidden><div class="sc"><div class="sum" style="margin-top:0"><p>100엔<br><b class="n" id="fxr"></b></p><p class="mut" id="fxd"></p></div>
+<div class="set"><label>엔<input type="text" inputmode="numeric" id="cy" autocomplete="off"></label><label>원<input type="text" inputmode="numeric" id="cw" autocomplete="off"></label></div>
+<div class="fxt" id="fxt"></div>
+<div class="row fill"><button data-fx="a">자동 환율</button><button data-fx="m">직접 입력</button></div><input type="number" inputmode="decimal" id="rate" min="1" step="0.1" aria-label="100엔(원)" style="margin-top:8px" hidden></div></section>
+<section class="view" id="v-map" hidden><div class="tabs" id="tb-map"></div><div id="map"></div><div class="mc" id="mc" hidden></div></section>
+<section class="view" id="v-split" hidden><div class="sc"><div id="sr"></div>
+<input id="st" style="margin-top:14px" placeholder="내용" autocomplete="off" aria-label="내용"><div class="ln" style="margin-top:8px"><input id="sa" inputmode="numeric" placeholder="금액" autocomplete="off" aria-label="금액"><div class="u"><button data-su="Y">엔</button><button data-su="W">원</button></div></div>
+<p class="fl">낸 사람</p><div class="sp4" id="sp"></div><p class="fl">나눌 사람</p><div class="sp4" id="sw"></div><button class="btn go" id="sadd" style="width:100%;margin-top:12px;min-height:48px">추가</button>
+<div id="sl" style="margin-top:14px"></div><p class="fl">이름</p><div class="sp4" id="sn"></div></div></section>
+<section class="view" id="v-info" hidden><div class="sc"><p>2026.12.29 조회 최저가이며 날짜에 따라 달라짐. 항공·숙소 트립닷컴, 골프장 자란. 일정 시각은 예상</p><h3 style="margin:18px 0 6px">사진 출처</h3><p class="mut">골프장 항공사진: 国土地理院(일본 국토지리원) 지도·항공사진을 자르고 색 보정. 미야코 호텔: STA3816 (CC BY-SA 4.0). 니시테츠 크룸: J o (CC BY-SA 4.0). 도미인 조식: Tzuhsun Hsu (CC BY-SA 2.0). 하카타역: ぱちょぴ (CC BY-SA 3.0). 텐진: Hirho (CC BY-SA 4.0). 모츠나베: Indiana jo (CC0), 経済特区 (CC BY-SA 4.0), pelican (CC BY-SA 2.0). 야키니쿠: Syced (CC0). 캐널시티: OKJaguar (CC BY-SA 4.0). 텐진 지하상가, 지하철: MaedaAkihiko (CC BY-SA 4.0). 아울렛: STA3816 (CC BY-SA 4.0). 구시다신사: mdid (CC BY 2.0). 포장마차: Yoshikazu TAKADA (CC BY 2.0). 후쿠오카타워: Hirho (CC BY-SA 4.0). 공항: Hirho (CC BY 4.0). 미야지다케신사, 우미노나카미치, 모모치, 난조인: そらみみ (CC BY-SA 4.0). 부부바위: yuki5287 (CC BY 2.0). 나카스 야경: Ka23 13 (CC BY-SA 4.0). 다자이후 텐만구: Jakub Hałun (CC BY-SA 4.0). 술집: Andrew Peat (CC BY-SA 4.0). 지도: OpenStreetMap 참여자 (ODbL). 야키토리: N509FZ (CC BY-SA 4.0). 돈키호테(다른 지점): TurnOnTheNight (CC BY-SA 4.0). 오호리공원: Tzuhsun Hsu (CC BY-SA 2.0). 회: Terence Ong (CC BY 2.5). 초밥: chidorian (CC BY-SA 2.0). 호르몬: Anzai Keisuke (CC BY 2.0). 모두 Wikimedia Commons, 크기에 맞게 자름. 글꼴: Pretendard, Barlow Condensed (SIL OFL). 공개 프로그램: Leaflet (BSD-2), SunCalc (BSD-2), holiday_jp (MIT), qrcode-generator (MIT), geo-maps (MIT), Tesseract.js (Apache-2.0).</p></div></section>
+<section class="view" id="v-d" hidden></section>
+
+<div id="toast" role="status" hidden></div><div id="scrim"></div><nav id="menu" aria-label="메뉴"></nav>
+</div>
+<dialog id="cpd"><textarea id="txt" readonly aria-label="복사할 내용"></textarea><button id="cpx" style="margin-top:10px;width:100%">닫기</button></dialog>
+<dialog id="qrd"><p id="qrt"></p><canvas id="qrc"></canvas><button id="qrx" style="width:100%">닫기</button></dialog>
+<dialog id="dlg"><p id="dt" lang="ja"></p><button id="dc">닫기</button></dialog>
+<script src="js/app.js"></script>
+</body></html>
