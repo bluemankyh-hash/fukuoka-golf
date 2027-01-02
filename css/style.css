@@ -185,3 +185,4 @@ button[aria-pressed=true]{background:color-mix(in srgb,var(--on) 12%,var(--bg));
 .rl{display:flex;gap:12px;overflow-x:auto;padding:6px 16px 0;scroll-padding:16px;scroll-snap-type:x proximity;scrollbar-width:none}.rl::-webkit-scrollbar{display:none}
 .rl .pt{flex:0 0 42%;scroll-snap-align:start;gap:0}.rx.g .pt{flex-basis:66%}.rl .pt img{height:104px;aspect-ratio:auto}.rx.g .pt img{height:148px}
 .rl .pt b{font-size:15px;margin-top:7px}.rx.g .pt b{font-size:17px}.rl .pt b,.rl .pt span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rl .pt span{font-size:13px;color:var(--mut)}.rl .pt .n{font-size:21px;color:var(--ink);line-height:1.2}
+.rx{content-visibility:auto;contain-intrinsic-size:auto 200px}

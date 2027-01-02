@@ -24,6 +24,10 @@ def ok(c, m):
         bad.append(m)
 
 
+big = {f[:-4] for f in os.listdir(ROOT + "/img") if f.endswith(".jpg")}
+small = {f[:-5] for f in os.listdir(ROOT + "/img/s") if f.endswith(".webp")}
+ok(big == small, f"작은 사진 {len(small)}장, 빠진 것 {sorted(big ^ small)}")
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w in (320, 360, 390, 430):
@@ -34,9 +38,12 @@ with sync_playwright() as p:
         err = []
         g.on("pageerror", lambda e: err.append(str(e)))
         g.on("response", lambda r: err.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+        size = []
+        g.on("response", lambda r: size.append(int(r.headers.get("content-length", 0))) if "127.0.0.1" in r.url else None)
         g.goto(URL)
         g.wait_for_timeout(700)
         ok(g.evaluate("document.getElementById('app').classList.contains('zero')"), f"{w} 처음은 빈 상태")
+        ok(sum(size) < 1300000, f"{w} 첫 화면 용량 {sum(size) / 1e6:.2f}MB (압축 전), {len(size)}개")
         ok(g.locator(".rx").count() >= 5, f"{w} 추천 줄")
         if SHOT and w == 390:
             g.screenshot(path=SHOT + "/1.png")
@@ -83,6 +90,28 @@ with sync_playwright() as p:
         g.reload()
         g.wait_for_timeout(500)
         ok(total() == t1 or total() > 0, f"{w} 새로 고침 후 선택 유지")
+        if w == 390:
+            # 휴장 경고, 예전에 저장한 오는 편
+            for day, warn in (("2027-02-01", True), ("2027-02-02", True), ("2027-02-03", False)):
+                g.evaluate("""d=>{const o=JSON.parse(localStorage.getItem('fukuoka-golf-4c'));o.date=d;o.nights=2;o.g=['','hisayama','',''];o.back='이스타';localStorage.setItem('fukuoka-golf-4c',JSON.stringify(o))}""", day)
+                g.reload()
+                g.wait_for_timeout(300)
+                ok(("히사야마 CC 휴장일" in g.locator("#days").text_content()) == warn, f"히사야마 {day} 출발 2일차 휴장 경고 {warn}")
+            ok(g.evaluate("document.getElementById('back').value") == "ZE942", "예전 오는 편 선택 유지")
+            times = g.evaluate("[...document.getElementById('back').options].slice(1).map(o=>o.textContent.slice(0,5))")
+            ok(times == sorted(times) and len(times) == 7, f"오는 편 시각 순서 {times}")
+            # 첫 화면을 끝까지 내리고 메뉴와 지도를 열었을 때 사진
+            g.evaluate("document.querySelector('#menu [data-v=home]').click()")
+            for y in range(0, 2400, 300):
+                g.evaluate("y=>document.getElementById('v-home').scrollTop=y", y)
+                g.wait_for_timeout(120)
+            ok(g.evaluate("[...document.querySelectorAll('.rx')].every(e=>e.querySelector('img').naturalWidth>0)"), "추천 사진 모두 표시")
+            g.evaluate("document.getElementById('mb').click()")
+            g.wait_for_timeout(400)
+            ok(g.evaluate("[...document.querySelectorAll('#menu .pt img')].every(e=>e.naturalWidth>0)"), "메뉴 사진 모두 표시")
+            g.evaluate("document.querySelector('#menu [data-v=map]').click()")
+            g.wait_for_timeout(600)
+            ok(g.locator(".mk img").count() > 0, "지도 표식")
         ok(not err, f"{w} 오류 없음 {err[:3]}")
         c.close()
     b.close()

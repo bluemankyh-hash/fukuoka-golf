@@ -68,7 +68,7 @@ kaho:{r:[3.1,3.8,3.3,3.6,3.5,3.3,3.5],n:366,g:'평탄한 홀이 많아 초보도
 const MZ='소곱창에 양배추와 부추를 넣고 끓이는 후쿠오카 대표 전골. 건더기를 먹은 뒤 짬뽕면을 넣어 마무리';
 const FD={
 ooyama:{d:MZ+'. 이 집은 된장 10종을 섞은 진한 국물이 자랑이고, 곱창은 와규 소장만 씀',m:['된장 모츠나베 (인기 1위)','간장 모츠나베','구마모토 말회','부드러운 곱창 초무침','짬뽕면 사리'],f:[['영업','11:00~23:00'],['자리','하카타역 지하 1층 연결, 카운터석 있음'],['전화','050-5493-8024']]},
-motsuhiro:{d:MZ+'. 이 집은 냄비 위를 만두피로 덮어 내는 것이 특징',m:['만두피 덮은 모츠나베'],f:[['확인','방문 전 구글 지도에서 영업시간 확인']]},
+motsuhiro:{d:MZ+'. 이 집은 냄비 위를 만두피로 덮어 내는 것이 특징',m:['만두피 덮은 모츠나베','욘고 코스 4,500엔','로쿠마루 코스 6,000엔'],f:[['영업','17:00~24:00'],['휴무','수요일'],['예산','저녁 1인 5,000엔대'],['결제','카드, 페이페이'],['전화','092-401-2718']]},
 yamanaka:{d:MZ+'. 1984년 창업, 된장 맛 모츠나베를 처음 퍼뜨린 집. 일본산 소 소장만 씀',m:['된장 맛','간장 맛','샤부샤부식','야마나카 코스 4,980엔','생맥주 690엔'],f:[['자리','건물 2층, 개인실, 금연'],['영업','11:30~14:00, 16:00~23:00'],['결제','카드, 페이페이'],['전화','092-260-8517']]},
 tenjin:{d:'소 대창을 눈앞 철판에서 구워 주는 정식집. 대창은 달콤 짭짤한 양념, 안창살은 소금 맛이 인기',m:['호르몬(대창) 정식','믹스 정식','안창살(하라미)'],f:[['영업','10:00~23:00'],['밥','무료 리필'],['자리','모두 카운터석, 4명이 나란히 앉음'],['대기','줄이 있는 편, 후기 기준 약 10분'],['전화','092-413-5129']]},
 hana:{d:'닭을 푹 고아 뽀얗게 우린 국물에 끓이는 하카타식 닭 전골(미즈타키). 국물부터 맛보고 닭고기, 채소, 죽 순서로 먹음. 규슈산 닭 하나미도리를 씀',m:['미즈타키 코스','명란','말회','닭껍질 꼬치'],f:[['평일','17:00~23:00'],['토요일','11:30~14:30, 17:00~23:00'],['일·공휴일','11:30~14:30, 17:00~22:00'],['자리','105석, 개인실 (직접 문의)'],['결제','카드, QR결제'],['취소료','당일 100%'],['전화','092-292-0007']]},
@@ -79,11 +79,11 @@ makanai:{d:'하카타 해산물을 내는 이자카야',m:['오징어 활회 100
 tora:{d:'채소를 얇은 삼겹살로 말아 구운 꼬치가 대표. 하카타에서 유행한 스타일',m:['채소말이꼬치','닭날개','야키토리','모츠나베'],f:[['영업','월~토 17:30~23:00'],['휴무','일요일'],['자리','1층 카운터, 2층 테이블'],['음료 무제한','90분 2,200엔, 월~목 3명 이상 (안주·자릿세 별도)']]},
 maruya:{d:'사가 요부코에서 바로 오는 오징어 활회가 대표인 해산물 이자카야',m:['오징어 활회','생선회 모둠'],f:[['영업','월~목 15:00~02:00, 금·토 15:00~03:00'],['휴무','일요일'],['자리','개인실, 단체 가능'],['전화','050-5870-5824']]},
 kitaro:{d:'텐진 강변 가까운 초밥 이자카야. 붐비는 편이라 예약 추천',m:['초밥','생선회','사케'],f:[['월~토','17:00~23:30'],['일요일','17:00~22:30'],['결제','카드 가능'],['전화','092-406-8682']]}};
-const RT=(c,i)=>{if(!S.date)return false;const d=dt(i);return c&&c.id==='saitozaki'&&d.getDay()===1&&d.getDate()>7&&d.getDate()<15||c&&c.id==='hisayama'&&d.getMonth()===0&&d.getDate()===1};
+const RT=(c,i)=>{if(!S.date)return false;const d=dt(i);return c&&c.id==='saitozaki'&&d.getDay()===1&&d.getDate()>7&&d.getDate()<15||c&&c.id==='hisayama'&&(d.getMonth()===0&&d.getDate()===1||['2027-02-02','2027-02-03'].includes(iso(d)))};
 
 const TM=t=>{const [h,m]=t.split(':');return h*60+ +m},P2=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const OUT=[['7C1451','제주항공','07:00','07:55'],['BX501','에어부산','07:30','08:30'],['TW231','트리니티','09:00','10:00'],['LJ503','진에어','09:00','09:55'],['ZE941','이스타','09:40','10:55'],['BX505','에어부산','10:00','10:55'],['7C1453','제주항공','13:10','14:10'],['LJ513','진에어','15:00','15:55'],['TW235','트리니티','18:00','19:00']];
-const BACK=[['TW236','트리니티','20:00','21:00'],['7C1454','제주항공','15:10','16:00'],['이스타','이스타','12:00','13:10'],['BX506','에어부산','11:55','13:00'],['트리니티','트리니티','11:00','11:55'],['BX502','에어부산','09:25','10:25'],['제주항공','제주항공','08:55','10:00']];
+const BACK=[['7C1452','제주항공','08:55','10:00'],['BX502','에어부산','09:25','10:25'],['TW232','트리니티','11:00','11:55'],['BX506','에어부산','11:55','13:00'],['ZE942','이스타','12:00','13:10'],['7C1454','제주항공','15:10','16:00'],['TW236','트리니티','20:00','21:00']];
 const FO=(L,v)=>'<option value="">미정</option>'+L.map(f=>`<option value="${f[0]}"${f[0]===v?' selected':''}>${f[2]}→${f[3]} ${f[1]}</option>`).join('');
 const NAV=(d,m)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d)+'&travelmode='+m+'&dir_action=navigate';
 const RAIL={hisayama:{f:340,m:20,s:['하카타역 8번 승강장에서 JR 후쿠호쿠유타카선 승차','사사구리(篠栗)역 하차, 갈아타기 없음'],a:'하카타역',x:3000,t:15},saitozaki:{f:560,m:45,s:['하카타역에서 JR 가고시마본선 승차','가시이(香椎)역에서 가시이선으로 갈아타기','종점 사이토자키(西戸崎)역 하차'],a:'하카타역',x:1500,t:5},dazaifu:{f:480,m:30,s:['니시테츠 후쿠오카(텐진)역에서 급행 승차','니시테츠 후쓰카이치(二日市)역에서 다자이후선으로 갈아타기','다자이후(太宰府)역 하차'],a:'텐진',x:2000,t:10},central:{f:480,m:22,s:['니시테츠 후쿠오카(텐진)역에서 급행 승차','지쿠시(筑紫)역 하차, 갈아타기 없음'],a:'텐진',x:4000,t:20}};
@@ -97,10 +97,13 @@ const B=[
 const HOL='2026-12-31 2027-01-01 2027-01-02 2027-01-03 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23 2027-12-31 2028-01-01 2028-01-02 2028-01-03 2028-01-10 2028-02-11 2028-02-23 2028-03-20 2028-04-29 2028-05-03 2028-05-04 2028-05-05 2028-07-17 2028-08-11 2028-09-18 2028-09-22 2028-10-09 2028-11-03 2028-11-23'.split(' ');
 const PRE={low:{hotel:'candeo',car:'rent',air:'bus',g:['','ryuo','central',''],g3:['','ryuo','nijo','central'],f:['tenjin','ooyama','motsuhiro']},mid:{hotel:'dormy',car:'van',air:'taxi',g:['','nijo','hisayama',''],g3:['','nijo','kokusai','hisayama'],f:['ooyama','bakuro','hana']},top:{hotel:'miyako',car:'van',air:'taxi',g:['','uchino','chikushino',''],g3:['','uchino','nijo','chikushino'],f:['hana','bakuro','ooyama']}};
 const by=(L,id)=>L.find(x=>x.id===id),KEY='fukuoka-golf-4c';
-const S0=()=>({e:1,date:'',nights:2,hotel:'',car:'',air:'',flight:224900,out:'',back:'',t:['12:30','08:30','08:30','08:30'],qr:[0,0,0,0],hc:'',nc:'hotel',lunch:0,drink:0,clubs:0,fx:0,rate:818.3,g:['','','',''],f:['','',''],b:['','',''],sort:'price',ok:{},real:{}});let S=S0();
+const S0=()=>({e:1,date:'',nights:2,hotel:'',car:'',air:'',flight:224900,out:'',back:'',t:['12:30','08:30','08:30','08:30'],qr:[0,0,0,0],hc:'',nc:'hotel',lunch:0,drink:0,clubs:0,fx:0,g:['','','',''],f:['','',''],b:['','',''],sort:'price',ok:{},real:{}});let S=S0();
 // e 표시가 없는 예전 저장값(시험용 일정)은 쓰지 않는다
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.e===1&&Array.isArray(o.g)&&Array.isArray(o.f))S={...S,...o}}catch(e){}
 let FX={r:817.7,d:'2026-12-31'};try{const o=JSON.parse(localStorage.getItem('fukuoka-fx'));if(o&&o.d>FX.d&&o.r>300&&o.r<3000)FX=o}catch(e){}
+S.rate=S.fx||FX.r;
+// 편명 없이 저장된 예전 선택을 편명으로 옮긴다
+S.back={'이스타':'ZE942','트리니티':'TW232','제주항공':'7C1452'}[S.back]||S.back;
 const num=v=>Math.max(0,+v||0),won=v=>(Math.round(v/1000)*1000).toLocaleString('ko-KR')+'원',yen=v=>v.toLocaleString('ko-KR')+'엔',kr=y=>y*num(S.rate)/100,kw=y=>{const v=kr(y);return (v<1000?Math.round(v):Math.round(v/100)*100).toLocaleString('ko-KR')+'원'},r1=v=>(+v).toLocaleString('ko-KR',{maximumFractionDigits:2});
 // 글 속의 엔 금액 옆에 원화를 붙인다
 const addKw=e=>{const W=document.createTreeWalker(e,4),T=[];while(W.nextNode())if(/\d엔(?!역)/.test(W.currentNode.data)&&!W.currentNode.parentElement.closest('.nk,option,script,[lang=ja]'))T.push(W.currentNode);T.forEach(t=>{const f=document.createElement('template');f.innerHTML=t.data.replace(/[&<]/g,c=>c==='&'?'&amp;':'&lt;').replace(/([\d,]*\d)엔(?!역)/g,(m,n)=>`<span class="yw">${m}=${kw(+n.replace(/,/g,''))}</span>`);t.replaceWith(f.content)})};
@@ -142,7 +145,7 @@ function draw(){
 
  const ten=h.a==='텐진',rent=S.car==='rent',rl=c=>S.car==='train'&&c&&RAIL[c.id],mv=c=>rl(c)?rl(c).m+rl(c).t+25:c.min,ride=c=>rent?'렌터카':rl(c)?'전철 + 택시':S.car==='train'?CAR.van.n:(CAR[S.car]||{n:'택시나 전용차'}).n,HT=!!h.id,o=OUT.find(f=>f[0]===S.out),b=BACK.find(f=>f[0]===S.back),arr=o?TM(o[3]):0,dep=b?TM(b[2]):1439;
  const toH=rent?['렌터카',20]:S.air==='bus'?(ten?['공항버스, 1인 500엔',30]:['공항버스, 1인 400엔',20]):S.air==='subway'?['무료 셔틀 + 지하철, 1인 260엔',ten?35:30]:S.air?['택시 2대, 1대 약 1,500엔',15]:['',20],toS=[toH[0],toH[1]+'분'].filter(Boolean).join(', ');
- const li=(t,n,sub,c,to)=>`<li class="${c||''}"><time>${P2(t)}</time><div>${to?`<button data-d="${to}">${n}</button>`:`<b>${n}</b>`}${sub?`<span class="mut">${sub}</span>`:''}</div>${to?`<button class="th" data-d="${to}" aria-label="${n}"><img src="img/${IMG(to)}.jpg" alt=""></button>`:''}</li>`;
+ const li=(t,n,sub,c,to)=>`<li class="${c||''}"><time>${P2(t)}</time><div>${to?`<button data-d="${to}">${n}</button>`:`<b>${n}</b>`}${sub?`<span class="mut">${sub}</span>`:''}</div>${to?`<button class="th" data-d="${to}" aria-label="${n}"><img loading="lazy" decoding="async" src="img/s/${IMG(to)}.webp" alt=""></button>`:''}</li>`;
  $('days').innerHTML=Array.from({length:D},(_,i)=>{const c=by(C,S.g[i]),f=i<N?by(F,S.f[i]):0,E=[];let at=o?0:480;
   if(!i){if(o){E.push(li(TM(o[2])-120,'김해공항 국제선','체크인, 골프백 위탁'),li(TM(o[2]),o[1]+' '+o[0]+' 출발','부산 → 후쿠오카'),li(arr,'후쿠오카공항 도착','입국심사, 수하물, 세관'));at=arr+60}}
    else if(HT)E.push(li(c?0:510,h.n,i===N?'조식, 체크아웃':'조식'));
@@ -182,20 +185,20 @@ function draw(){
  const an=[{id:'hotel',n:HT?h.n:'하카타역',j:h.j,p:GP[h.id]},...S.g.slice(0,D).map(id=>by(C,id)).filter((c,i,a)=>c&&a.indexOf(c)===i).map(c=>({id:c.id,n:c.n,j:c.j,p:GP[c.id]}))],ac=by(an,S.nc)||an[0];
  if(document.activeElement!==$('nc'))$('nc').innerHTML=opts(an,ac.id);
  $('ns').innerHTML=[['맛집','レストラン'],['이자카야','居酒屋'],['라멘','ラーメン'],['쇼핑몰','ショッピングモール'],['편의점','コンビニ'],['드럭스토어','ドラッグストア'],['온천','温泉'],['관광지','観光スポット'],['카페','カフェ']].map(([k,q])=>`<a class="btn" target="_blank" rel="noopener" href="${Q(q+' '+ac.j+' 周辺')}">${k}</a>`).join('');
- const PL=L=>L.map(x=>({...x,km:KM(ac.p,x.p)})).sort((a,b)=>!a.im-!b.im||a.km-b.km).map(x=>`<a class="pt" target="_blank" rel="noopener" href="${NAV(x.j,x.km<2?'walking':ac.id==='hotel'&&x.km<12?'transit':'driving')}">${x.im?`<img loading="lazy" src="img/${x.im}.jpg" alt="">`:''}<span class="tr">${x.km<10?x.km.toFixed(1):Math.round(x.km)}km</span><h3>${x.n}</h3><span class="s">${x.f}</span></a>`).join('');
+ const PL=L=>L.map(x=>({...x,km:KM(ac.p,x.p)})).sort((a,b)=>!a.im-!b.im||a.km-b.km).map(x=>`<a class="pt" target="_blank" rel="noopener" href="${NAV(x.j,x.km<2?'walking':ac.id==='hotel'&&x.km<12?'transit':'driving')}">${x.im?`<img loading="lazy" decoding="async" src="img/s/${x.im}.webp" alt="">`:''}<span class="tr">${x.km<10?x.km.toFixed(1):Math.round(x.km)}km</span><h3>${x.n}</h3><span class="s">${x.f}</span></a>`).join('');
  $('shop').innerHTML=PL(SH);$('see').innerHTML=PL(SE);
  tabs('near',[['q','찾기'],['s','쇼핑'],['t','관광지']]);tabs('cost',[['a','금액'],['b','조건']]);tabs('food',[['f','저녁'],['b','술집']]);tabs('entry',[['p','여권'],['w','사전 등록'],['h','항공·숙소'],['a','도착 후']]);
  // 러닝
  const rt=(a,w)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(a)+'&waypoints='+encodeURIComponent(w.join('|'))+'&travelmode=walking',loop=P=>P.reduce((a,p,i)=>i?a+KM(P[i-1],p)*1.25:0,0),hp=GP[h.id],HO=HT?'숙소':'하카타역',k1=loop([hp,[33.5898,130.4111],[33.5925,130.4063],[33.5899,130.4030],hp]),k2=2*KM(hp,[33.5890,130.3795])*1.2+2;
- $('runs').innerHTML=[['ohori','오호리공원 호수 한 바퀴','2km',['평탄한 호숫가, 러닝 구간이 따로 있음','밤 10시까지 조명','지하철 오호리코엔역에서 걸어서 약 7분'],NAV('大濠公園','transit')],['river','강변 아침 코스','약 '+Math.round(k1)+'km',[HO+' → 캐널시티 → 나카스 강변 → 텐진중앙공원 → '+HO,'라운드 전 가볍게 뛰기 좋은 거리','신호등이 있어 천천히'],rt(h.j,['キャナルシティ博多','中洲 福博であい橋','天神中央公園'])],['ohori',HO+'에서 오호리공원 왕복','약 '+Math.round(k2)+'km',[HO+' → 오호리공원 호수 한 바퀴 → '+HO,'골프 없는 날 추천','돌아올 때는 지하철도 가능'],rt(h.j,['大濠公園'])],['momochi','모모치 해변','약 5km',['후쿠오카타워에서 출발해 해변을 따라 왕복','바다 전망, 해 질 무렵 추천','타워까지는 버스나 택시로 이동'],NAV('福岡タワー','transit')]].map(([im,n,k,l,u])=>`<a class="pt" target="_blank" rel="noopener" href="${u}"><img loading="lazy" src="img/${im}.jpg" alt=""><span class="n">${k}</span><h3>${n}</h3><span class="s">${l.join('. ')}</span></a>`).join('');
+ $('runs').innerHTML=[['ohori','오호리공원 호수 한 바퀴','2km',['평탄한 호숫가, 러닝 구간이 따로 있음','밤 10시까지 조명','지하철 오호리코엔역에서 걸어서 약 7분'],NAV('大濠公園','transit')],['river','강변 아침 코스','약 '+Math.round(k1)+'km',[HO+' → 캐널시티 → 나카스 강변 → 텐진중앙공원 → '+HO,'라운드 전 가볍게 뛰기 좋은 거리','신호등이 있어 천천히'],rt(h.j,['キャナルシティ博多','中洲 福博であい橋','天神中央公園'])],['ohori',HO+'에서 오호리공원 왕복','약 '+Math.round(k2)+'km',[HO+' → 오호리공원 호수 한 바퀴 → '+HO,'골프 없는 날 추천','돌아올 때는 지하철도 가능'],rt(h.j,['大濠公園'])],['momochi','모모치 해변','약 5km',['후쿠오카타워에서 출발해 해변을 따라 왕복','바다 전망, 해 질 무렵 추천','타워까지는 버스나 택시로 이동'],NAV('福岡タワー','transit')]].map(([im,n,k,l,u])=>`<a class="pt" target="_blank" rel="noopener" href="${u}"><img loading="lazy" decoding="async" src="img/${im}.jpg" alt=""><span class="n">${k}</span><h3>${n}</h3><span class="s">${l.join('. ')}</span></a>`).join('');
  // 입국
  const VJ=[['도착일',S.date&&iso(dt(0))],['항공편',S.out],['출발지','Busan (PUS)'],['체류 기간',S.date&&N+'박'],['우편번호',h.zip],['숙소 주소',h.ad],['숙소 전화',h.ph]].filter(x=>x[1]);
  $('vj').innerHTML=VJ.map(([k,v])=>`<div class="vj"><div><span class="mut">${k}</span><b>${v}</b></div><button data-cp="${v}" aria-label="${k} 복사">복사</button></div>`).join('');
  $('qr').innerHTML=S.qr.map((q,i)=>`<button data-qr="${i}" aria-pressed="${!!q}">${i+1}번${q?' 완료':''}</button>`).join('');
  document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===S.sort));
  const so={price:(a,b)=>a.wd-b.wd,min:(a,b)=>a.min-b.min||a.wd-b.wd,star:(a,b)=>b.star-a.star}[S.sort];
- const day=(L,id,n)=>L.slice(0,n).map((x,i)=>x===id?i+1+'일차':'').filter(Boolean).join(', '),em=t=>t?`<em>${t}</em>`:'',pic=x=>x.im?`<img loading="lazy" src="img/${x.im}.jpg" alt="">`:`<span class="ti" lang="ja">${x.t}</span>`;
- const pt=(k,x,im,sel,tr,nm,p1,p2)=>`<button class="pt${sel?' sel':''}" data-d="${k}:${x.id}"><img loading="lazy" src="img/${im}.jpg" alt="">${sel?`<em>${sel}</em>`:''}${tr?`<span class="tr">${tr}</span>`:''}<h3>${nm}</h3><span class="nk"><span class="n">${p1}</span><b>${p2}</b></span></button>`;
+ const day=(L,id,n)=>L.slice(0,n).map((x,i)=>x===id?i+1+'일차':'').filter(Boolean).join(', '),em=t=>t?`<em>${t}</em>`:'',pic=x=>x.im?`<img loading="lazy" decoding="async" src="img/s/${x.im}.webp" alt="">`:`<span class="ti" lang="ja">${x.t}</span>`;
+ const pt=(k,x,im,sel,tr,nm,p1,p2)=>`<button class="pt${sel?' sel':''}" data-d="${k}:${x.id}"><img loading="lazy" decoding="async" src="img/s/${im}.webp" alt="">${sel?`<em>${sel}</em>`:''}${tr?`<span class="tr">${tr}</span>`:''}<h3>${nm}</h3><span class="nk"><span class="n">${p1}</span><b>${p2}</b></span></button>`;
  $('courses').innerHTML=[...C].sort(so).map(c=>pt('c',c,c.id,day(S.g,c.id,D),`${c.min}분 ★${(GD[c.id].t||c.star).toFixed(1)}`,c.n,yen(c.wd),kw(c.wd))).join('');
  $('hotels').innerHTML=H.map(x=>pt('h',x,x.im,x.id===S.hotel?'선택':'',x.f,x.n,won(x.w/2),'1인 1박')).join('');
  const fl=(L,k)=>L.map(x=>pt(k,x,x.im,day(S[k],x.id,N),'',x.n,yen(x.y),kw(x.y))).join('');
@@ -205,7 +208,7 @@ function draw(){
  $('rate').hidden=!S.fx;if(document.activeElement!==$('rate'))$('rate').value=S.rate;document.querySelectorAll('[data-fx]').forEach(e=>e.setAttribute('aria-pressed',(e.dataset.fx==='m')===!!S.fx));
  $('fxt').innerHTML=[100,200,300,500,800,1000,1500,2000,3000,5000,10000,20000,30000,50000].map(y=>`<p><span class="n">${yen(y)}</span><b class="n">${kw(y)}</b></p>`).join('');conv('cy');
  // 첫 화면
-  const cd=(at,im,t,u,p,tag='button')=>`<${tag} class="pt" ${at}><img src="img/${im}.jpg" alt=""><b>${t}</b><span>${u}</span>${p?`<span class="n">${p}</span>`:''}</${tag}>`,rx=(t,u,v,L,k)=>`<section class="rx${k||''}"><div class="rh"><h2>${t}</h2><span class="mut">${u}</span><button ${v}>전체</button></div><div class="rl">${L.join('')}</div></section>`,rate=c=>GD[c.id].t||c.star,pk=(L,I)=>I.map(id=>by(L,id));
+  const cd=(at,im,t,u,p,tag='button')=>`<${tag} class="pt" ${at}><img loading="lazy" decoding="async" src="img/s/${im}.webp" alt=""><b>${t}</b><span>${u}</span>${p?`<span class="n">${p}</span>`:''}</${tag}>`,rx=(t,u,v,L,k)=>`<section class="rx${k||''}"><div class="rh"><h2>${t}</h2><span class="mut">${u}</span><button ${v}>전체</button></div><div class="rl">${L.join('')}</div></section>`,rate=c=>GD[c.id].t||c.star,pk=(L,I)=>I.map(id=>by(L,id));
  const HT0=rx('추천 골프장','평일 1인','data-v="golf"',C.filter(c=>c.id!=='dazaifu').sort((a,b)=>rate(b)-rate(a)||a.min-b.min).slice(0,6).map(c=>cd(`data-d="c:${c.id}"`,c.id,c.n,`★${rate(c).toFixed(1)} ${c.f}`,kw(c.wd))),' g')
  +rx('추천 맛집','1인','data-v="food" data-t="f"',pk(F,['ooyama','bakuro','yamanaka','tenjin']).map(x=>cd(`data-d="f:${x.id}"`,x.im,x.n,x.f,kw(x.y))))
  +rx('추천 술집','1인','data-v="food" data-t="b"',pk(B,['maruya','tora','kitaro','kakuya']).map(x=>cd(`data-d="b:${x.id}"`,x.im,x.n,x.f,kw(x.y))))
@@ -229,19 +232,19 @@ function draw(){
 }
 const MP={home:'tower',map:'saitozaki',split:'yatai',plan:'momochi',cost:'futami',golf:'nijo',stay:'miyako',food:'motsu3',book:'hakata',how:'kokusai',way:'subway',fx:'donki',entry:'airport',near:'canal',run:'ohori',info:'umi'};
 const MENU=[['home','첫 화면'],['plan','일정'],['cost','금액'],['golf','골프장'],['stay','숙소'],['food','맛집'],['book','예약 현황'],['split','정산'],['how','예약 방법'],['map','지도'],['way','가는 길'],['fx','환율'],['entry','일본 입국'],['near','주변'],['run','러닝'],['info','사진 출처']],TB={};
-let V={v:'home',d:''};
-const MT=()=>MENU.map(([v,n,s])=>`<button class="pt" data-v="${v}"${V.v===v?' aria-current="page"':''}><img src="img/${MP[v]}.jpg" alt=""><b>${n}</b><span class="s">${s||''}</span></button>${v==='food'||v==='entry'?'<div class="sp"></div>':''}`).join('');
+let V={v:'home',d:''},MI=0;
+const MT=()=>MENU.map(([v,n,s])=>`<button class="pt" data-v="${v}"${V.v===v?' aria-current="page"':''}>${MI?`<img decoding="async" src="img/s/${MP[v]}.webp" alt="">`:'<img alt="">'}<b>${n}</b><span class="s">${s||''}</span></button>${v==='food'||v==='entry'?'<div class="sp"></div>':''}`).join('');
 function menu(){$('qk').innerHTML=[['plan','M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'],['map','M12 21s7-6.5 7-11.5a7 7 0 10-14 0C5 14.5 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5'],['book','M6 4h12v17l-6-4-6 4zM9.5 10l2 2 3.5-4'],['split','M4 7h16v11H4zM4 11h16M8 15h3'],['fx','M6 4l6 8 6-8M12 12v8M7 13h10M7 17h10']].map(([v,p])=>`<button data-v="${v}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${{plan:'일정',map:'지도',book:'예약',split:'정산',fx:'환율'}[v]}</button>`).join('');;if($('app').classList.contains('open')&&$('q')?.value)return;$('menu').className='';$('menu').innerHTML='<div class="mh"><button class="x" id="mx" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><input id="q" type="search" placeholder="검색" aria-label="검색" autocomplete="off" enterkeyhint="search"></div>'+MT()}
 const SY={map:'지도 위치 거리 어디',split:'정산 더치페이 엔빵 1/n 나누기 돈 계산 총무',plan:'일정 스케줄 날짜 시간표',cost:'금액 비용 돈 총액 항공 비행기 인원 렌탈클럽',golf:'골프장 코스 라운드 그린피',stay:'숙소 호텔 온천',food:'맛집 식당 저녁 술집 이자카야 음식',book:'예약현황 예약확인 체크',how:'예약방법 전화 일본어 통화',way:'가는길 교통 버스 지하철 택시 렌터카 전용차 기차 네비 내비 길찾기 지도 공항',fx:'환율 엔 엔화 원화 환전',entry:'일본입국 여권 입국심사 세관 qr 비짓재팬 visitjapan',near:'주변 관광 쇼핑 편의점 약국 atm',run:'러닝 달리기 조깅',info:'사진출처 조회일'};
 const ns=t=>String(t||'').toLowerCase().replace(/<[^>]+>|[\s·,.()'’-]/g,'');
 function find(v){const q=ns(v),M=$('menu');if(!q){M.querySelector('#q').value='';M.querySelectorAll('.pt,.no,.sp').forEach(e=>e.remove());M.classList.remove('fd');M.insertAdjacentHTML('beforeend',MT());return}
  const A=[];const add=(nm,ex,h)=>{const a=ns(nm).indexOf(q),b=ns(ex).includes(q);if(a>=0||b)A.push([a===0?0:a>0?1:2,h])};
- const tl=(at,im,x,sub,t)=>`<button class="pt" ${at}>${im?`<img src="img/${im}.jpg" alt="">`:''}<b>${x}</b><span class="s">${sub}</span></button>`;
+ const tl=(at,im,x,sub,t)=>`<button class="pt" ${at}>${im?`<img loading="lazy" decoding="async" src="img/s/${im}.webp" alt="">`:''}<b>${x}</b><span class="s">${sub}</span></button>`;
  MENU.forEach(([k,n])=>add(n,SY[k],tl(`data-v="${k}"`,MP[k],n,'')));
  C.forEach(c=>add(c.n,'골프장 '+c.y+c.f+c.d+c.j,tl(`data-d="c:${c.id}"`,c.id,c.n,'골프장 '+kw(c.wd))));
  H.forEach(h=>add(h.n,'숙소 호텔 '+h.f+h.ad+h.a,tl(`data-d="h:${h.id}"`,h.im,h.n,'숙소 '+won(h.w/2))));
  [[F,'f','맛집'],[B,'b','술집']].forEach(([L,k,t])=>L.forEach(x=>add(x.n,t+x.f+x.a+x.j+FD[x.id].d+FD[x.id].m.join(),tl(`data-d="${k}:${x.id}"`,x.im,x.n,t+' '+kw(x.y)))));
- [[SH,'쇼핑'],[SE,'관광']].forEach(([L,t])=>L.forEach(x=>add(x.n,t+x.j+x.f,`<a class="pt" target="_blank" rel="noopener" href="${Q(x.j)}">${x.im?`<img src="img/${x.im}.jpg" alt="">`:''}<b>${x.n}</b><span class="s">${t}</span></a>`)));
+ [[SH,'쇼핑'],[SE,'관광']].forEach(([L,t])=>L.forEach(x=>add(x.n,t+x.j+x.f,`<a class="pt" target="_blank" rel="noopener" href="${Q(x.j)}">${x.im?`<img loading="lazy" decoding="async" src="img/s/${x.im}.webp" alt="">`:''}<b>${x.n}</b><span class="s">${t}</span></a>`)));
  M.querySelectorAll('.pt,.no,.sp').forEach(e=>e.remove());M.classList.add('fd');M.scrollTop=0;M.insertAdjacentHTML('beforeend',A.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')||'<p class="no">결과 없음</p>')}
 document.addEventListener('input',e=>{if(e.target.id==='q')find(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.isComposing){const p=$('menu').querySelector('.pt');if(e.target.value&&p)p.click()}});
@@ -258,7 +261,7 @@ const step=n=>{if(V.d){const L=sib(),d=L[L.indexOf(V.d)+n];if(!d)return;V={...V,
 $('v-home').addEventListener('scroll',e=>$('app').classList.toggle('dn1',e.target.scrollTop>110),{passive:true});
 let t0;$('app').addEventListener('touchstart',e=>{const t=e.touches[0];t0=e.touches.length>1||t.clientX<28||e.target.closest('.tabs,input,select,#menu')?null:[t.clientX,t.clientY]},{passive:true});
 $('app').addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],x=t.clientX-t0[0],y=t.clientY-t0[1];t0=null;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))step(x<0?1:-1)},{passive:true});
-const mo=o=>{$('app').classList.toggle('open',o);if(!o&&$('q')?.value)find('');$('mb').setAttribute('aria-expanded',o);(o?$('mx'):$('mb')).focus({preventScroll:true})};
+const mo=o=>{if(o&&!MI){MI=1;menu()}$('app').classList.toggle('open',o);if(!o&&$('q')?.value)find('');$('mb').setAttribute('aria-expanded',o);(o?$('mx'):$('mb')).focus({preventScroll:true})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if($('app').classList.contains('open'))mo(false);else if(V.d)nav(V.v)}});
 const conv=id=>{const o=id==='cy'?'cw':'cy',v=+$(id).value.replace(/[^\d]/g,''),k=num(S.rate)/100;if(!v){$(o).value='';return}$(id).value=v.toLocaleString('ko-KR');$(o).value=Math.round(id==='cy'?v*k:v/k).toLocaleString('ko-KR')};
 document.addEventListener('input',e=>{if(e.target.id==='cy'||e.target.id==='cw')conv(e.target.id)});
@@ -292,9 +295,9 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  else if(['flight','lunch','drink','clubs'].includes(t.id))go(()=>S[t.id]=num(t.value));
 });
 // 지도
-let MA,ML,MW;
+let MA,ML,MW,MJ;
 const PLC=[['후쿠오카',33.578,130.36],['이토시마',33.545,130.2],['다자이후',33.505,130.49],['무나카타',33.80,130.52],['이즈카',33.64,130.69],['기타큐슈',33.87,130.84],['가라쓰',33.44,129.97],['구루메',33.32,130.51]];
-function drawMap(){if(!window.L||!window.LAND){clearTimeout(MW);MW=setTimeout(()=>V.v==='map'&&drawMap(),200);return}
+function drawMap(){if(!window.L||!window.LAND){if(!MJ){MJ=1;Promise.all([js('lib/leaflet.js'),js('lib/land.js')]).catch(()=>{MJ=0})}clearTimeout(MW);MW=setTimeout(()=>V.v==='map'&&drawMap(),200);return}
  const N=S.nights,h=(by(H,S.hotel)||H0),k=TB.map||'m';
  if(!MA){MA=L.map('map',{zoomControl:false,minZoom:9,maxZoom:15,zoomSnap:.25,maxBounds:[[32.7,129.2],[34.4,131.6]],maxBoundsViscosity:1}).setView([33.59,130.42],10);MA.attributionControl.setPrefix('Leaflet').addAttribution('© OpenStreetMap');
   L.polygon(LAND.map(r=>[r]),{weight:1,fillOpacity:1,className:'ld',interactive:false,renderer:L.svg({padding:1.5}),smoothFactor:.5}).addTo(MA);
@@ -306,10 +309,10 @@ function drawMap(){if(!window.L||!window.LAND){clearTimeout(MW);MW=setTimeout(()
  if(k==='h')H.forEach(x=>pin('h:'+x.id,GP[x.id],x.im,x.n,x.id===S.hotel,x.f));
  if(k==='s'||k==='t'){(k==='s'?SH:SE).forEach(x=>pin('x:'+x.j,x.p,x.im,x.n,0,x.f));if(h.id)pin('h:'+h.id,GP[h.id],h.im,h.n,1,'숙소')}
  if(k==='m'&&h.id)P.filter(x=>x.to[0]==='c').forEach(x=>L.polyline([GP[h.id],x.p],{color:'#23733a',weight:2,dashArray:'2 7',interactive:false}).addTo(ML));
- P.forEach(x=>{const z=x.on?50:42;L.marker(x.p,{title:x.n,alt:x.n,zIndexOffset:x.on?500:0,icon:L.divIcon({className:'mk'+(x.on?' on':'')+(x.im?'':' dot'),html:x.im?`<img src="img/${x.im}.jpg" alt="">`:x.n.slice(0,2),iconSize:[z,z]})}).on('click',()=>card(x)).addTo(ML)});
+ P.forEach(x=>{const z=x.on?50:42;L.marker(x.p,{title:x.n,alt:x.n,zIndexOffset:x.on?500:0,icon:L.divIcon({className:'mk'+(x.on?' on':'')+(x.im?'':' dot'),html:x.im?`<img src="img/s/${x.im}.webp" alt="">`:x.n.slice(0,2),iconSize:[z,z]})}).on('click',()=>card(x)).addTo(ML)});
  MA.fitBounds(L.latLngBounds(P.map(x=>x.p)),{padding:[40,40],maxZoom:14,animate:false});
  function card(x){const j=x.to[0]==='x'?x.to.slice(2):x.to?by({c:C,h:H}[x.to[0]],x.to.slice(2)).j:APT,km=KM(GP[h.id],x.p);
-  $('mc').innerHTML=`${x.im?`<img src="img/${x.im}.jpg" alt="">`:'<span></span>'}<div><h3>${x.n}</h3><p class="mut">${x.sub}${!h.id||x.to==='h:'+h.id?'':', 숙소에서 직선 '+(km<10?km.toFixed(1):Math.round(km))+'km'}</p></div><div class="row fill">${/^[ch]:/.test(x.to)?`<button data-d="${x.to}">자세히</button>`:''}<a class="btn go" target="_blank" rel="noopener" href="${NAV(j,km<1.5?'walking':x.to[0]==='c'?'driving':'transit')}">길안내</a></div>`;$('mc').hidden=false;MA.invalidateSize();MA.panTo(x.p)}}
+  $('mc').innerHTML=`${x.im?`<img loading="lazy" decoding="async" src="img/s/${x.im}.webp" alt="">`:'<span></span>'}<div><h3>${x.n}</h3><p class="mut">${x.sub}${!h.id||x.to==='h:'+h.id?'':', 숙소에서 직선 '+(km<10?km.toFixed(1):Math.round(km))+'km'}</p></div><div class="row fill">${/^[ch]:/.test(x.to)?`<button data-d="${x.to}">자세히</button>`:''}<a class="btn go" target="_blank" rel="noopener" href="${NAV(j,km<1.5?'walking':x.to[0]==='c'?'driving':'transit')}">길안내</a></div>`;$('mc').hidden=false;MA.invalidateSize();MA.panTo(x.p)}}
 // 정산: 이 휴대폰에만 저장
 let SP={n:['','','',''],x:[],u:'Y',p:0,w:[1,1,1,1]};try{const o=JSON.parse(localStorage.getItem('fukuoka-split'));if(o&&Array.isArray(o.x)&&Array.isArray(o.n))SP={...SP,...o}}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nmo=i=>SP.n[i]||i+1+'번',W0=v=>Math.round(v).toLocaleString('ko-KR')+'원';
@@ -338,13 +341,12 @@ const icsText=()=>{const z=n=>String(n).padStart(2,'0'),T=(i,t)=>{const d=dt(i),
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//fukuoka-golf//KO','CALSCALE:GREGORIAN'];rows().forEach(({i,r})=>r.forEach((e,k)=>{const nx=r[k+1]?.t;L.push('BEGIN:VEVENT','UID:'+iso(dt(i))+'-'+k+'@fukuoka-golf','DTSTAMP:'+T(i,e.t),'DTSTART:'+T(i,e.t),'DTEND:'+(nx&&nx>e.t?T(i,nx):T(i,P2(Math.min(1439,TM(e.t)+90)))),'SUMMARY:'+E(e.n),...(e.s?['DESCRIPTION:'+E(e.s)]:[]),...(/출발|티오프/.test(e.n)||/^[fb]:/.test(e.d||'')?['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+E(e.n),'TRIGGER:-PT60M','END:VALARM']:[]),'END:VEVENT')}));L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'};
 const ics=()=>save('후쿠오카_골프_일정.ics',new Blob([icsText()],{type:'text/calendar'}));
 const pic=u=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
-const TH=im=>[...document.images].find(e=>e.getAttribute('src')===`img/${im}.jpg`)?.src||`img/${im}.jpg`;
 async function posterCanvas(){try{await Promise.all([document.fonts.load('700 40px P','가'),document.fonts.load('500 30px P','가'),document.fonts.load('600 60px Num','0')])}catch(e){}
  const D=rows(),W=1080,HH=560+D.reduce((a,d)=>a+110+d.r.length*92,0)+60,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=HH;x.fillStyle='#fff';x.fillRect(0,0,W,HH);
  const fit=(im,X,Y,w,h,r)=>{if(!im)return;const k=Math.max(w/im.width,h/im.height),a=w/k,b=h/k;x.save();x.beginPath();x.roundRect(X,Y,w,h,r||0);x.clip();x.drawImage(im,(im.width-a)/2,(im.height-b)/2,a,b,X,Y,w,h);x.restore()},tx=(t,X,Y,f,col,al,mw)=>{x.font=f;x.fillStyle=col;x.textAlign=al||'left';if(mw&&x.measureText(t).width>mw){while(t&&x.measureText(t+'…').width>mw)t=t.slice(0,-1);t+='…'}x.fillText(t,X,Y)};
- fit(await pic(TH('tower')),0,0,W,480);const g=x.createLinearGradient(0,120,0,480);g.addColorStop(0,'#0a0f1a00');g.addColorStop(1,'#0a0f1ae6');x.fillStyle=g;x.fillRect(0,0,W,480);
+ fit(await pic('img/tower.jpg'),0,0,W,480);const g=x.createLinearGradient(0,120,0,480);g.addColorStop(0,'#0a0f1a00');g.addColorStop(1,'#0a0f1ae6');x.fillStyle=g;x.fillRect(0,0,W,480);
  const n=S.nights;tx('후쿠오카 골프 4인',56,330,'700 52px P','#fff');tx(lab(0)+' ~ '+lab(n),56,390,'500 34px P','#fff');tx('1인 '+won(last.T/4),W-56,390,'700 46px P','#fff','right');
- let y=560;for(const d of D){tx(lab(d.i)+'요일',56,y+20,'700 42px P','#23733a');x.fillStyle='#dbe4e2';x.fillRect(56,y+44,W-112,2);y+=70;for(const e of d.r){tx(e.t,56,y+52,'600 42px Num,P','#0f2529');tx(e.n,200,y+38,'700 32px P','#0f2529','left',e.d?640:820);tx(e.s,200,y+76,'500 25px P','#53696d','left',e.d?640:820);if(e.d)fit(await pic(TH(IMG(e.d))),W-56-140,y+6,140,80,12);y+=92}y+=40}return c}
+ let y=560;for(const d of D){tx(lab(d.i)+'요일',56,y+20,'700 42px P','#23733a');x.fillStyle='#dbe4e2';x.fillRect(56,y+44,W-112,2);y+=70;for(const e of d.r){tx(e.t,56,y+52,'600 42px Num,P','#0f2529');tx(e.n,200,y+38,'700 32px P','#0f2529','left',e.d?640:820);tx(e.s,200,y+76,'500 25px P','#53696d','left',e.d?640:820);if(e.d)fit(await pic(`img/s/${IMG(e.d)}.webp`),W-56-140,y+6,140,80,12);y+=92}y+=40}return c}
 async function poster(){toast('사진 만드는 중');const c=await posterCanvas();c.toBlob(b=>b?save('후쿠오카_골프_일정.png',b):toast('만들지 못함'),'image/png')}
 split();
 
@@ -353,7 +355,7 @@ $('cy').value='10,000';$('out').innerHTML=FO(OUT);$('back').innerHTML=FO(BACK);
 try{history.replaceState({v:'home',d:''},'')}catch(e){}
 draw();show();
 // 엔 환율: 열 때마다 무료 공개 자료 두 곳을 읽어 날짜가 더 새로운 값을 쓴다. 둘 다 실패하면 저장된 환율을 그대로 쓴다
-for(const u of['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.min.json','https://latest.currency-api.pages.dev/v1/currencies/jpy.min.json'])(async()=>{try{const q=await fetch(u);if(!q.ok)return;const o=await q.json(),r=Math.round(o.jpy.krw*1e4)/100;if(!(r>300&&r<3000)||!/^\d{4}-\d\d-\d\d$/.test(o.date||''))return;if(o.date>FX.d){FX={r,d:o.date};try{localStorage.setItem('fukuoka-fx',JSON.stringify(FX))}catch(e){}draw()}}catch(e){}})();
+for(const u of['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.min.json','https://latest.currency-api.pages.dev/v1/currencies/jpy.min.json'])(async()=>{try{const q=await fetch(u);if(!q.ok)return;const o=await q.json(),r=Math.round(o.jpy.krw*1e4)/100;if(!(r>300&&r<3000)||!/^\d{4}-\d\d-\d\d$/.test(o.date||''))return;if(o.date>FX.d){FX={r,d:o.date};try{localStorage.setItem('fukuoka-fx',JSON.stringify(FX))}catch(e){}draw();split()}}catch(e){}})();
 
 // 여권: 사진은 이 브라우저 안에서만 읽고, 어디로도 보내지 않는다
 const PF=[['sur','성(영문)'],['giv','이름(영문)'],['no','여권번호'],['nat','국적'],['dob','생년월일'],['sex','성별'],['exp','만료일'],['job','직업'],['city','거주 도시']],PK='fukuoka-pass';
