@@ -30,6 +30,7 @@
 | H | 숙소. w는 1박 2인 1실 요금(원) |
 | F, B | 저녁 식당, 술집. y는 1인 엔 |
 | FD | 식당·술집 설명, 메뉴, 영업시간 |
+| PH | 상세 화면에서 옆으로 넘겨 보는 추가 사진: [파일, 설명]. 골프장은 id-2, id-3 |
 | CAR, RAIL | 전용차 요금, 전철 요금과 경로 |
 | OUT, BACK | 부산-후쿠오카 항공편 시각 |
 | SH, SE | 쇼핑, 관광 |
@@ -41,6 +42,7 @@
 사진은 img/항목id.jpg 또는 항목의 im 값을 쓴다. 상세·가는 길·러닝은 큰 사진, 나머지는 img/s/의 작은 사진이다.
 jpg를 넣거나 바꾸면 작은 사진도 만든다: `python3 -c "from PIL import Image;import sys;n=sys.argv[1];Image.open(f'img/{n}.jpg').convert('RGB').resize((400,238)).save(f'img/s/{n}.webp',quality=58)" 사진이름`
 BACK은 출발 시각 순서이고 첫 칸은 편명이다. 편명을 바꾸면 예전 선택이 남도록 FX 아래의 옮기기 표에 예전 값을 넣는다. 골프장 휴장일은 RT에 넣는다.
+골프장을 더할 때는 C, X, GD, GP를, 숙소는 H, GP를, 식당·술집은 F나 B와 FD를 모두 채운다. id는 서로 겹치면 안 된다. 2027-01-02에 더한 골프장 6곳의 이동 분은 거리로 잡은 추정이다.
 
 ## 꼭 지킬 것
 1. 항목 id와 저장 이름(fukuoka-golf-4c, fukuoka-pass, fukuoka-fx, fukuoka-split)을 바꾸지 않는다. 바꾸면 사용자가 고른 내용이 사라진다.

@@ -34,6 +34,9 @@ with sync_playwright() as p:
         c = b.new_context(viewport={"width": w, "height": 844}, has_touch=True, is_mobile=True, accept_downloads=True, locale="ko-KR")
         # 환율 자료는 시험값으로 대신한다
         c.route(re.compile("currency-api"), lambda r: r.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="application/json", body=json.dumps({"date": "2099-01-01", "jpy": {"krw": 9.1234}})))
+        # 검사할 때만 자료를 밖에서 읽을 수 있게 한다
+        src = open(ROOT + "/js/app.js", encoding="utf-8").read().rstrip()
+        c.route("**/js/app.js*", lambda r: r.fulfill(status=200, content_type="text/javascript; charset=utf-8", headers={"content-length": str(len(src.encode()))}, body=src[:-1] + "window.T={C,H,F,B,GP,GD,X,FD}}"))
         g = c.new_page()
         err = []
         g.on("pageerror", lambda e: err.append(str(e)))
@@ -112,6 +115,21 @@ with sync_playwright() as p:
             g.evaluate("document.querySelector('#menu [data-v=map]').click()")
             g.wait_for_timeout(600)
             ok(g.locator(".mk img").count() > 0, "지도 표식")
+        # 모든 상세 화면과 넘겨 보는 사진
+        ids = g.evaluate("Object.entries({c:T.C,h:T.H,f:T.F,b:T.B}).flatMap(([k,L])=>L.map(x=>k+':'+x.id))")
+        ok(len(ids) == len({i[2:] for i in ids}), f"{w} 항목 {len(ids)}개, id 겹침 없음")
+        ok(g.evaluate("[...T.C,...T.H].filter(x=>!T.GP[x.id]).length+T.C.filter(c=>!T.GD[c.id]||!T.X[c.id]).length+[...T.F,...T.B].filter(x=>!T.FD[x.id]).length") == 0, f"{w} 자료 빠짐 없음")
+        n = 0
+        for v in ids:
+            g.evaluate("v=>{document.querySelector('#v-d').dataset.k='';const b=document.createElement('button');b.dataset.d=v;document.getElementById('app').append(b);b.click();b.remove()}", v)
+            g.wait_for_timeout(30)
+            r = g.evaluate("""async()=>{const d=document.getElementById('v-d'),im=[...d.querySelectorAll('.dps img')];im.forEach(e=>e.loading='eager');
+              await Promise.all(im.map(e=>e.decode().catch(()=>0)));
+              return{k:d.dataset.k,h:d.hidden,n:im.length,b:im.filter(e=>!e.naturalWidth).map(e=>e.src),t:/undefined|NaN/.test(d.innerText),x:document.documentElement.scrollWidth>innerWidth}}""")
+            n += r["n"]
+            if r["h"] or not r["k"] or not r["n"] or r["b"] or r["t"] or r["x"]:
+                ok(False, f"{w} 상세 {v} {r}")
+        print(f"     {w} 상세 {len(ids)}개, 사진 {n}장 확인")
         ok(not err, f"{w} 오류 없음 {err[:3]}")
         c.close()
     b.close()

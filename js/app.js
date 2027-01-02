@@ -15,7 +15,13 @@ const C=[
 ['nijo','니조 CC','二丈カントリークラブ',50,6990,10990,3.6,18,'전 홀 바다 전망','gc02350',400037,'nijo_golf','취소료 평일 4,000엔, 주말 8,000엔'],
 ['moonlake','문레이크 쿠라테','ムーンレイクゴルフクラブ 鞍手コース',50,7490,9990,3.3,27,'연못 많은 27홀','gc02339',0,'golf_moonlakekurate'],
 ['ryuo','사츠키 류오','皐月ゴルフ倶楽部 竜王コース',50,5400,6600,3.4,18,'최저가, 샤워만 가능','gc02318',400005,'golf_satsukiryuo'],
-['kaho','카호 GC','かほゴルフクラブ',60,6990,9990,3.5,18,'후반 숲 코스','gc02347',400017,'kaho_golf']
+['kaho','카호 GC','かほゴルフクラブ',60,6990,9990,3.5,18,'후반 숲 코스','gc02347',400017,'kaho_golf'],
+['tenpai','사츠키 텐파이','皐月ゴルフ倶楽部 天拝コース',35,8390,11000,3.9,18,'연못과 벙커가 많은 전략형','gc02323'],
+['ito','이토 GC','伊都ゴルフ倶楽部',45,11000,18200,4.7,18,'평점 최고, 큰 그린','gc02329'],
+['seven','세븐밀리언 CC','セブンミリオンカントリークラブ',45,10105,13500,4.0,18,'연못 넘기는 전반 코스','gc02314'],
+['wakamiya','트라이얼 와카미야','トライアルゴルフ&リゾート WAKAMIYA COURSE',45,9900,14500,4.1,18,'접객 평점 4.5, 완만한 코스','gc02341'],
+['newui','NEW UI GC','NEWユーアイゴルフクラブ',60,6950,9950,3.7,18,'바다가 보이는 코스','gc02336'],
+['onga','치산 온가','チサンカントリークラブ遠賀',60,6990,10990,3.6,27,'기복 큰 27홀','gc02337']
 ].map(([id,n,j,min,wd,we,star,h,f,ja,ra,ko,x])=>({id,n,j,min,wd,we,star,h,f,ja,ra,ko,x}));
 const X={
 hisayama:['파 70, 1964년 개장','전반은 평탄해 편하게 치고, 후반은 기복이 있어 정확도가 중요. 그린은 고려잔디. 욕장 있음',['8번 파3: 연못을 넘기고 바람 주의','10번: 연못을 넘기는 티샷, 2단 그린','18번: 내리막 왼쪽 도그레그, 오른쪽이 안전'],'092-976-0222','JR 사사구리역에서 택시 10~15분'],
@@ -29,8 +35,14 @@ uchino:['파 72, 7,066야드, 1992년 개장','해발 200m의 평탄하고 긴 �
 nijo:['파 72, 6,615야드, 1974년 개장','전반은 비교적 평탄, 후반은 까다로움. 바닷바람 계산이 중요하고 그린이 어려움. 욕장 있음. 렌탈클럽 2,750엔',['1번: 바다를 향한 내리막 출발','10번: 바다를 내려다보는 대표 홀'],'092-326-5561','','한국어 예약 2월 평일 1인 11,600엔(식사 포함). 취소료 평일 4,000엔, 주말 8,000엔'],
 moonlake:['27홀, 10,348야드, 1992년 개장','서·중·동 코스. 페어웨이가 넓어 티샷이 편하고 두 번째 샷이 중요. 욕장, 300야드 연습장',['중 8번: 연못 넘기기','중 9번: 연못을 넘기는 티샷, 오른쪽 도그레그'],'0949-42-8200',''],
 ryuo:['파 71, 5,555야드, 1978년 개장','오르내림이 큰 산악 코스. 쉬지 않고 18홀. 식당 대신 푸드트럭, 욕장 없이 샤워만',['5번 파4 256야드: 계속 오르막, 왼쪽 절벽 주의'],'0948-25-2000',''],
-kaho:['파 72, 6,610야드, 1975년 개장','대체로 평탄해 초보도 편함. 전반은 넓고 후반은 숲속 코스. 욕장 없음',['4번: 양쪽 OB, 그린 앞 장애물','15번: 그린 앞 큰 연못, 150야드 치면 넘김'],'0948-82-1101','']};
-const GP={candeo:[33.5863,130.4032],dormy:[33.5937,130.4129],oriental:[33.5907,130.4221],croom:[33.5893,130.4160],miyako:[33.5898,130.4228],hisayama:[33.6500,130.5016],dazaifu:[33.5200,130.5450],chikushino:[33.5039,130.5814],saitozaki:[33.6560,130.3530],central:[33.5048,130.6098],daihakata:[33.4529,130.4564],kokusai:[33.7641,130.5856],uchino:[33.5372,130.6596],nijo:[33.4933,130.0634],moonlake:[33.7725,130.6537],ryuo:[33.6164,130.5978],kaho:[33.6072,130.7552]};
+kaho:['파 72, 6,610야드, 1975년 개장','대체로 평탄해 초보도 편함. 전반은 넓고 후반은 숲속 코스. 욕장 없음',['4번: 양쪽 OB, 그린 앞 장애물','15번: 그린 앞 큰 연못, 150야드 치면 넘김'],'0948-82-1101',''],
+tenpai:['1982년 개장','산과 나무, 연못, 벙커가 어우러진 코스. 기복은 완만한 편이고 그린이 빠르고 어려움. 욕장 없음',['8번 파3: 내리막, 그린 앞 큰 벙커, 그린을 넘기면 OB'],'092-929-3111','','취소료 7일 전부터 주말 1조 8,000엔'],
+ito:['1976년 개장','고저차 약 15m의 구릉 코스. 바다가 보이는 언덕에 있고 저수지가 해저드. 욕장 없음',['그린이 큰 편'],'092-322-5031','','취소료 7일 전부터 1조 6,600엔'],
+seven:['1974년 개장','구릉에 연못이 여러 곳. 벤트 그린. 셀프와 캐디 중 선택. 욕장 있음',['전반: 연못 넘기기가 많음','17번 파5: 계곡 넘기기','18번 파5: 클럽하우스를 향한 내리막'],'092-804-7000','','취소료 주말 1주 전부터 1조 10,000엔'],
+wakamiya:['1977년 개장','고저차 약 30m로 완만한 전략형. 전반은 평탄, 후반은 약간 기복. 욕장은 예약 때 확인',['9번 파3: 티부터 그린 앞까지 큰 연못','10번: 오른쪽 절벽, 왼쪽 공략','13번: 신칸센이 보이는 홀, 그린 왼쪽 연못'],'0949-54-0595','','취소료 5일 전부터 1조 4,000엔'],
+newui:['2000년 개장, 진청파 설계','현해탄이 보이는 구릉 코스. 벤트 원그린에 연못과 벙커가 많음. 욕장 없음',['3번, 4번: 긴 파4','11번: 그린 앞 왼쪽 큰 벙커 2개','17번 파4 258야드: 그린 앞 연못'],'0940-62-1002',''],
+onga:['27홀, 1973년 개장','치쿠시·겐카이·온가 3개 코스. 오르내림이 크고 겐카이가 가장 김, 온가는 평탄하고 짧음. 욕장 있음(7~9월 샤워만)',['치쿠시 2번: 계곡 넘기기','치쿠시 9번: 도그레그','온가 2번: 오르막, 오른쪽 계곡'],'093-293-2411','','취소료 7일 전부터 주말 1조 8,000엔']};
+const GP={candeo:[33.5863,130.4032],dormy:[33.5937,130.4129],oriental:[33.5907,130.4221],croom:[33.5893,130.4160],miyako:[33.5898,130.4228],hisayama:[33.6500,130.5016],dazaifu:[33.5130,130.5412],chikushino:[33.5039,130.5814],saitozaki:[33.6588,130.3370],central:[33.5048,130.6098],daihakata:[33.4529,130.4564],kokusai:[33.7641,130.5856],uchino:[33.5372,130.6596],nijo:[33.4933,130.0634],moonlake:[33.7725,130.6537],ryuo:[33.6164,130.5978],kaho:[33.6072,130.7552],tenpai:[33.4652,130.4984],ito:[33.5186,130.2135],seven:[33.4863,130.3756],wakamiya:[33.7113,130.5916],newui:[33.8439,130.4931],onga:[33.8210,130.6502],grand:[33.5897,130.3956],otani:[33.5831,130.4063],mgnakasu:[33.5941,130.4043],okura:[33.5957,130.4051],nikko:[33.5913,130.4172],mggion:[33.5904,130.4135],blossom:[33.5902,130.4140]};
 const KM=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371};
 const SH=[['canal','캐널시티 하카타','キャナルシティ博多',33.5898,130.4111,'10~21시, 분수쇼'],['hakata','JR 하카타시티 아뮤플라자','アミュプラザ博多',33.5900,130.4205,'하카타역 연결'],['chika','텐진 지하상가','天神地下街',33.5903,130.3995,'10~20시'],['donki','돈키호테 텐진 본점','ドン・キホーテ福岡天神本店',33.5868,130.3975,'24시간'],['','라라포트 후쿠오카','ららぽーと福岡',33.5653,130.4386,'10~21시, 대형 건담'],['tosu','토스 프리미엄 아울렛','鳥栖プレミアム・アウトレット',33.3990,130.5340,'명품·골프웨어 할인']].map(([im,n,j,a,b,f])=>({im,n,j,p:[a,b],f}));
 const SE=[['kushida','구시다신사','櫛田神社 博多',33.5930,130.4106,'하카타 대표 신사'],['yatai','나카스 포장마차 거리','中洲屋台街',33.5911,130.4072,'저녁부터 영업'],['ohori','오호리공원','大濠公園',33.5861,130.3764,'호수 산책'],['tower','후쿠오카타워','福岡タワー',33.5933,130.3515,'전망대, 모모치 해변'],['tenmangu','다자이후 텐만구','太宰府天満宮',33.5215,130.5349,'학문의 신사'],['nanzoin','난조인','南蔵院 篠栗',33.6197,130.5733,'거대한 와불'],['umi','우미노나카미치 해변공원','海の中道海浜公園',33.6630,130.3620,'바닷가 공원'],['miyaji','미야지다케신사','宮地嶽神社',33.7800,130.4860,'바다로 뻗은 빛의 길'],['futami','이토시마 부부바위','桜井二見ヶ浦',33.6400,130.1970,'바다 석양']].map(([im,n,j,a,b,f])=>({im,n,j,p:[a,b],f}));
@@ -41,7 +53,14 @@ const H=[
 {id:'dormy',n:'도미인 하카타 기온',j:'ドーミーイン博多祇園',a:'하카타역',ad:'1-12 Reisenmachi, Hakata-ku, Fukuoka',zip:'812-0039',ph:'092-271-5489',im:'dormy',cap:'조식',w:159000,f:'온천, 9.2점',u:TR+'fukuoka-hotel-detail-705534/dormy-inn-hakata-gion/'},
 {id:'oriental',n:'오리엔탈 호텔 하카타 스테이션',j:'オリエンタルホテル福岡 博多ステーション',a:'하카타역',ad:'4-23 Hakataekichuogai, Hakata-ku, Fukuoka',zip:'812-0012',ph:'092-461-0170',im:'hakata',cap:'하카타역',w:205000,f:'하카타역 근처, 4성급',u:TR+'fukuoka-hotel-detail-25098057/oriental-hotel-fukuoka-hakata-station/'},
 {id:'croom',n:'니시테츠 크룸 하카타',j:'西鉄ホテルクルーム博多',a:'하카타역',ad:'1-17-6 Hakataekimae, Hakata-ku, Fukuoka',zip:'812-0011',ph:'092-413-5454',im:'croom',w:244000,f:'하카타역 도보 4분, 온천 대욕장, 8.9점',u:TR+'fukuoka-hotel-detail-705327/nishitetsu-hotel-croom-hakata/'},
-{id:'miyako',n:'미야코 호텔 하카타',j:'都ホテル博多',a:'하카타역',ad:'2-1-1 Hakataekihigashi, Hakata-ku, Fukuoka',zip:'812-0013',ph:'092-441-3111',im:'miyako',w:328000,f:'하카타역 앞, 5성급, 9.5점',u:TR+'fukuoka-hotel-detail-705197/miyako-hotel-hakata/'}];
+{id:'miyako',n:'미야코 호텔 하카타',j:'都ホテル博多',a:'하카타역',ad:'2-1-1 Hakataekihigashi, Hakata-ku, Fukuoka',zip:'812-0013',ph:'092-441-3111',im:'miyako',w:328000,f:'하카타역 앞, 5성급, 9.5점',u:TR+'fukuoka-hotel-detail-705197/miyako-hotel-hakata/'},
+{id:'grand',n:'니시테츠 그랜드 호텔',j:'西鉄グランドホテル',a:'텐진',ad:'2-6-60 Daimyo, Chuo-ku, Fukuoka',zip:'810-8587',ph:'092-771-7171',im:'grand',w:118000,f:'텐진 중심, 4성급, 9.1점',u:TR+'fukuoka-hotel-detail-705211/nishitetsu-grand-hotel/'},
+{id:'otani',n:'호텔 뉴오타니 하카타',j:'ホテルニューオータニ博多',a:'와타나베도리',ad:'1-1-2 Watanabedori, Chuo-ku, Fukuoka',zip:'810-0004',ph:'092-714-1111',im:'otani',w:142000,f:'와타나베도리, 대형 호텔',u:'https://www.kys-newotani.co.jp/hakata/'},
+{id:'mgnakasu',n:'미쓰이 가든 나카스',j:'三井ガーデンホテル福岡中洲',a:'나카스',ad:'5-5-1 Nakasu, Hakata-ku, Fukuoka',zip:'810-0801',ph:'092-263-5531',im:'mgnakasu',w:147000,f:'대욕장, 9.2점',u:'https://www.gardenhotels.co.jp/fukuoka-nakasu/'},
+{id:'okura',n:'호텔 오쿠라 후쿠오카',j:'ホテルオークラ福岡',a:'나카스',ad:'3-2 Shimokawabatamachi, Hakata-ku, Fukuoka',zip:'812-0027',ph:'092-262-1111',im:'okura',w:148000,f:'수영장·사우나, 5성급, 9.3점',u:TR+'fukuoka-hotel-detail-705526/hotel-okura-fukuoka/'},
+{id:'nikko',n:'호텔 닛코 후쿠오카',j:'ホテル日航福岡',a:'하카타역',ad:'2-18-25 Hakataekimae, Hakata-ku, Fukuoka',zip:'812-0011',ph:'092-482-1111',im:'nikko',cap:'로비',w:178000,f:'하카타역 근처, 대형 호텔',u:'https://hotelnikko-fukuoka.com/'},
+{id:'mggion',n:'미쓰이 가든 기온',j:'三井ガーデンホテル福岡祇園',a:'하카타역',ad:'2-8-15 Hakataekimae, Hakata-ku, Fukuoka',zip:'812-0011',ph:'092-414-3131',im:'mggion',w:213000,f:'최상층 대욕장, 4성급, 9.2점',u:'https://www.gardenhotels.co.jp/fukuoka-gion/'},
+{id:'blossom',n:'더 블러썸 하카타 프리미어',j:'THE BLOSSOM HAKATA Premier',a:'하카타역',ad:'2-8-12 Hakataekimae, Hakata-ku, Fukuoka',zip:'812-0011',ph:'092-431-8702',im:'blossom',w:217000,f:'대욕장·사우나, 4성급, 9.3점',u:TR+'fukuoka-hotel-detail-38934428/the-blossom-hakata-premier/'}].sort((a,b)=>a.w-b.w);
 const H0={id:'',n:'숙소',j:'博多駅',a:'하카타역',im:'hakata',w:0,ad:'',zip:'',ph:'',u:''};GP['']=[33.5897,130.4207];
 const F=[
 {id:'tenjin',im:'horumon',n:'텐진호르몬 하카타역점',j:'鉄板焼 天神ホルモン 博多駅店',y:1800,f:'대창 철판구이',a:'하카타역 지하'},
@@ -49,10 +68,23 @@ const F=[
 {id:'ooyama',im:'motsu3',n:'모츠나베 오오야마',j:'博多もつ鍋 おおやま 博多1番街',y:2398,f:'된장 모츠나베',a:'하카타역'},
 {id:'yamanaka',im:'motsu2',n:'모츠나베 야마나카',j:'博多もつ鍋 やま中 博多店',y:2920,f:'모츠나베, 자릿세 포함',a:'하카타'},
 {id:'hana',im:'kushida',cap:'가게 근처 구시다신사',n:'하나미도리 가와바타도리점',j:'博多華味鳥 川端通り店',y:4500,f:'미즈타키 코스, 개인실',a:'구시다진자마에역 도보 1분',u:'https://ko.hanamidori.net/course/'},
-{id:'bakuro',im:'yaki',n:'야키니쿠 바쿠로 하카타점',j:'やきにくのバクロ 博多店',y:6000,f:'와규 야키니쿠',a:'하카타',u:'https://autoreserve.com/ko/restaurants/1Uc76ZjbR2EanTLq997v'}];
+{id:'bakuro',im:'yaki',n:'야키니쿠 바쿠로 하카타점',j:'やきにくのバクロ 博多店',y:6000,f:'와규 야키니쿠',a:'하카타',u:'https://autoreserve.com/ko/restaurants/1Uc76ZjbR2EanTLq997v'},
+{id:'nagahama',im:'nagahama',cap:'라멘',n:'원조 나가하마야',j:'元祖長浜屋',y:550,f:'나가하마 라멘 원조',a:'아카사카역 도보 10분'},
+{id:'makino',im:'makino',cap:'우동',n:'마키노우동 하카타',j:'牧のうどん 博多バスターミナル店',y:810,f:'고기·우엉튀김 우동',a:'하카타 버스터미널 지하 1층'},
+{id:'ichiran',im:'ichiran',cap:'라멘',n:'이치란 본사총본점',j:'一蘭 本社総本店',y:1080,f:'24시간 돈코츠 라멘',a:'나카스카와바타역 도보 1분'},
+{id:'hirao',im:'tempura',cap:'참고 사진',n:'덴푸라 히라오 다이묘점',j:'天麩羅処ひらお 大名店',y:1140,f:'갓 튀긴 튀김 정식',a:'다이묘, 텐진'},
+{id:'ippudo',im:'ippudo',cap:'라멘',n:'잇푸도 다이묘 본점',j:'一風堂 大名本店',y:1290,f:'1985년 시작한 본점 라멘',a:'다이묘, 텐진'},
+{id:'tetsunabe',im:'tetsunabe',n:'하카타 기온 테츠나베',j:'博多祇園鉄なべ',y:1720,f:'철판 교자 2인분과 맥주',a:'기온'},
+{id:'unagi',im:'unagi',cap:'참고 사진',n:'요시즈카 우나기야',j:'博多名代 吉塚うなぎ屋',y:3760,f:'1873년 창업 장어덮밥',a:'구시다진자마에역 도보 3분',u:'https://yoshizukaunagi.com/'}].sort((a,b)=>a.y-b.y);
 const CAR={van:{n:'전용 밴(기사 포함)',one:61500,two:56000,u:'https://www.okinawaobaksa.com/info/kyushu-private-charter-fukuoka/'},car:{n:'전용 승용차(기사 포함)',one:55000,two:50000,u:'https://www.okinawaobaksa.com/info/kyushu-private-charter-fukuoka/'},train:{n:'전철 + 택시'},rent:{n:'렌터카 직접 운전',u:'https://www.okinawaobaksa.com/info/kyushu-private-charter-fukuoka/'}};
 const RL=['코스 관리','접객','식사','가성비','페어웨이 넓이','전략성','시설'];
 const GD={
+tenpai:{r:[3.7,4.1,3.7,3.6,3.3,3.6,3.5],n:171,g:'식사, 코스 관리, 직원 응대가 좋다는 평',b:'그린이 빠르고 어려움',f:[['카트','리모컨 승용'],['캐디','셀프와 캐디 중 선택'],['욕장','없음'],['연습장','8타석 220야드, 25구 330엔, 벙커'],['대여','클럽 3,300엔, 신발 1,100엔'],['복장','티셔츠·청바지·샌들 불가, 모자 필수'],['가는 길','JR 후츠카이치역에서 택시 약 15분, 클럽버스 없음']]},
+ito:{r:[4.7,4.0,3.0,3.7,3.7,3.7,3.3],n:16,g:'코스 관리 평점이 가장 높은 편',b:'식사와 시설 평점은 낮은 편',f:[['카트','승용'],['캐디','캐디 플랜 있음'],['욕장','없음'],['연습장','10타석 250m, 24구 330엔'],['대여','클럽 5,400엔부터'],['복장','재킷 권장, 청바지·샌들 불가'],['가는 길','JR 치쿠젠마에바루역에서 이동']]},
+seven:{r:[4.0,4.3,3.7,3.5,3.6,3.5,3.9],n:64,g:'직원 응대가 좋다는 평',b:'그린이 생각보다 어려움',f:[['카트','승용'],['캐디','셀프와 캐디 중 선택'],['욕장','있음'],['연습장','9타석 55야드, 10구 100엔'],['대여','클럽 3,300엔부터, 신발 대여 없음'],['가는 길','시내에서 차로 40~50분']]},
+wakamiya:{r:[4.1,4.5,3.6,3.7,3.1,3.5,3.9],n:77,g:'직원 응대와 코스 관리가 좋다는 평',b:'카트 도로와 태블릿 주문이 불편하다는 후기',f:[['캐디','셀프와 캐디 중 선택'],['연습장','10타석 150야드, 24구 200엔, 어프로치·벙커'],['신발','쇠징 불가'],['복장','청바지와 깃 없는 옷 불가'],['가는 길','JR 아카마역에서 택시 약 20분']]},
+newui:{r:[3.7,3.8,3.5,3.6,3.5,3.7,3.3],n:37,g:'현해탄이 보이는 경치',b:'바람이 강하면 어려움',f:[['카트','전동 승용'],['욕장','없음'],['연습장','퍼팅, 벙커, 어프로치'],['취소료','규정 없음'],['가는 길','JR 도고역에서 택시 10~19분, 약 2,000엔']]},
+onga:{r:[3.2,3.7,3.7,3.5,2.9,3.3,3.0],n:312,g:'식사와 직원 응대가 무난하다는 평',b:'오르내림이 심함',f:[['카트','승용'],['욕장','있음, 7~9월 샤워만'],['연습장','없음'],['대여','신발 1,100엔부터'],['복장','클럽하우스 재킷(6~9월 제외), 쇠징 신발 불가'],['가는 길','JR 온가가와역에서 택시 약 8분']]},
 hisayama:{r:[4.1,4.2,4.3,4.1,3.2,3.6,3.7],n:56,g:'식사와 코스 관리가 좋다는 평',b:'고려잔디 그린이라 읽기 어렵고, 전반에 안 보이는 홀이 있음',f:[['설계','프로골퍼 3명이 감수'],['카트','승용, GPS 안내'],['캐디','셀프와 캐디 중 선택'],['욕장','있음'],['연습장','13타석 180야드, 26구 330엔, 벙커 연습장'],['대여','신발 880엔'],['복장','청바지와 깃 없는 티셔츠 불가, 모자 착용, 쇠징 신발 불가'],['휴장','1월 1일, 2027년 2월 2~3일'],['가는 길','JR 사사구리역에서 택시 10~12분, 클럽버스 없음']]},
 dazaifu:{r:[4.8,4.7,3.7,4.0,4.2,4.0,4.3],n:33,g:'코스 관리와 직원 응대가 이 목록에서 가장 높은 평점',b:'그린이 빠르고 어려움',f:[['코스','오르막, 내리막, 연못 넘기 홀이 고루 있는 구릉 코스'],['카트','승용'],['욕장','있음, 남성 사우나'],['연습장','25타석 220야드, 35구 300엔, 어프로치·벙커'],['대여','신발 540엔부터'],['복장','클럽하우스 재킷 요청, 청바지·티셔츠 불가, 모자 필수'],['가는 길','니시테츠 다자이후역에서 택시 약 3분']]},
 chikushino:{r:[4.0,3.8,3.6,3.7,3.7,3.7,3.8],n:98,g:'넓은 페어웨이와 식사가 좋다는 평',b:'예약 사이트에 욕장이 없는 것으로 표시됨',f:[['코스','전반은 연못, 후반은 완만한 내리막이 많음'],['카트','5인승 승용'],['캐디','셀프와 캐디 중 선택'],['욕장','없음'],['연습장','11타석 200야드, 어프로치'],['대여','신발 540엔부터'],['신발','소프트 스파이크만'],['가는 길','니시테츠 아사쿠라가이도역이나 JR 후츠카이치역에서 택시']]},
@@ -78,7 +110,18 @@ yokatai:{d:'규슈 음식을 가볍게 먹는 이자카야. 서서 마시는 자
 makanai:{d:'하카타 해산물을 내는 이자카야',m:['오징어 활회 100g 1,850엔','회 모둠 3,650엔','마카나이야 덮밥 1,980엔'],f:[['영업','17:00~22:00'],['휴무','수·일요일'],['결제','카드, 페이페이']]},
 tora:{d:'채소를 얇은 삼겹살로 말아 구운 꼬치가 대표. 하카타에서 유행한 스타일',m:['채소말이꼬치','닭날개','야키토리','모츠나베'],f:[['영업','월~토 17:30~23:00'],['휴무','일요일'],['자리','1층 카운터, 2층 테이블'],['음료 무제한','90분 2,200엔, 월~목 3명 이상 (안주·자릿세 별도)']]},
 maruya:{d:'사가 요부코에서 바로 오는 오징어 활회가 대표인 해산물 이자카야',m:['오징어 활회','생선회 모둠'],f:[['영업','월~목 15:00~02:00, 금·토 15:00~03:00'],['휴무','일요일'],['자리','개인실, 단체 가능'],['전화','050-5870-5824']]},
-kitaro:{d:'텐진 강변 가까운 초밥 이자카야. 붐비는 편이라 예약 추천',m:['초밥','생선회','사케'],f:[['월~토','17:00~23:30'],['일요일','17:00~22:30'],['결제','카드 가능'],['전화','092-406-8682']]}};
+kitaro:{d:'텐진 강변 가까운 초밥 이자카야. 붐비는 편이라 예약 추천',m:['초밥','생선회','사케'],f:[['월~토','17:00~23:30'],['일요일','17:00~22:30'],['결제','카드 가능'],['전화','092-406-8682']]},
+unagi:{d:'겉은 바삭하고 속은 부드러운 하카타식 장어구이. 밥과 장어를 따로 담아 내고, 달콤한 소스를 더 뿌려 먹음. 줄이 긴 편',m:['장어덮밥(우나주) 4조각 3,760엔','상 4,510엔','특 5,260엔','우나동 2,260엔'],f:[['영업','10:00~21:00'],['휴무','수요일, 둘째·넷째 화요일'],['전화','092-271-0700']]},
+tetsunabe:{d:'한입 크기 교자를 철판에 둥글게 구워 그대로 내는 집. 교자는 처음에 먹을 만큼 한꺼번에 주문',m:['철판 교자 8개 570엔','닭날개 조림','병맥주 580엔'],f:[['영업','17:00~23:00'],['휴무','일요일'],['결제','현금만'],['전화','092-291-0890']]},
+ichiran:{d:'칸막이 자리에서 혼자 집중해 먹는 돈코츠 라멘. 주문 용지에 맛 진하기, 면 굵기, 매운 양념을 고름',m:['돈코츠 라멘 1,080엔','면 추가 210엔'],f:[['영업','24시간']]},
+nagahama:{d:'나가하마 라멘 원조. 맑은 편인 국물에 가는 면, 잘게 썬 고기. 자리에 앉으면 바로 나옴',m:['라멘 550엔부터','면 추가','고기 추가'],f:[['영업','06:00~01:45'],['전화','092-711-8154']]},
+ippudo:{d:'전국 체인 잇푸도가 시작된 가게. 부드러운 돈코츠 국물. 1인 금액은 다른 지점 시로마루 기준',m:['시로마루 (기본)','아카마루 (진한 맛)','한입 교자','명란밥'],f:[['영업','11:00~22:00']]},
+hirao:{d:'카운터에 앉으면 튀김을 튀기는 대로 하나씩 놓아 줌. 오징어 젓갈이 명물. 줄이 긴 편',m:['튀김 정식 1,140엔','오코노미 정식 1,240엔','새우 정식 1,290엔'],f:[['영업','10:30~20:00'],['휴무','12월 31일~1월 2일'],['결제','현금만'],['전화','092-752-7900']]},
+makino:{d:'국물을 계속 빨아들여 줄지 않는 부드러운 우동. 함께 주는 주전자 국물을 부어 먹음',m:['고기·우엉튀김 우동 810엔','우엉튀김 우동','닭고기밥'],f:[['영업','10:00~22:30'],['결제','현금만'],['전화','092-483-1130']]},
+yamachan:{d:'나가하마 포장마차의 맛을 이은 라멘 이자카야. 꼬치와 회로 마시고 라멘으로 마무리',m:['꼬치 190~330엔','참깨 방어 1,080엔','와규 사가리 1,950엔','라멘 750엔'],f:[['영업','화~토 18:00~03:00'],['휴무','일·월요일'],['결제','현금만'],['전화','092-262-7882']]}};
+// 상세 화면에서 옆으로 넘겨 보는 사진: [파일, 설명]
+const GC=[['-2','클럽하우스 주변'],['-3','코스']],PH={okura:[['okura-2','입구']],grand:[['grand-2','로비']],nikko:[['nikko-2','입구']],miyako:[['miyako-2','하카타역 쪽']],croom:[['croom-2','2층 라운지'],['croom-3','객실']],unagi:[['unagi-2','가게 입구']],ichiran:[['ichiran-2','하카타의 다른 지점']],nagahama:[['nagahama-2','가게 입구']],ippudo:[['ippudo-2','가게 입구']],hirao:[['hirao','본점 건물']],yamachan:[['yamachan-3','가게 메뉴판'],['yamachan-2','가게 메뉴판']],ooyama:[['motsu4','참고 사진']],yamanaka:[['motsu4','참고 사진']],motsuhiro:[['motsu4','참고 사진']],bakuro:[['wagyu','참고 사진']]};
+C.forEach(c=>PH[c.id]=GC.filter(g=>c.id!=='central'||g[0]==='-2').map(g=>[c.id+g[0],c.id==='seven'?'코스':g[1]]));
 const RT=(c,i)=>{if(!S.date)return false;const d=dt(i);return c&&c.id==='saitozaki'&&d.getDay()===1&&d.getDate()>7&&d.getDate()<15||c&&c.id==='hisayama'&&(d.getMonth()===0&&d.getDate()===1||['2027-02-02','2027-02-03'].includes(iso(d)))};
 
 const TM=t=>{const [h,m]=t.split(':');return h*60+ +m},P2=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -93,7 +136,8 @@ const B=[
 {id:'makanai',im:'river',cap:'나카스 야경',n:'하카타 마카나이야',j:'博多まかない屋',y:3500,f:'해산물 이자카야',a:'하카타·텐진'},
 {id:'tora',im:'yakitori',cap:'참고 사진',n:'채소말이꼬치 토라노야',j:'博多やさい巻き串 虎乃家 西中洲',y:4500,f:'채소말이와 야키토리',a:'텐진미나미역 도보 4분'},
 {id:'maruya',im:'sashimi',cap:'참고 사진',n:'마루야 니시나카스',j:'まる家 西中洲',y:4500,f:'해산물, 새벽 2시까지, 일요일 휴무',a:'니시나카스'},
-{id:'kitaro',im:'sushi',cap:'참고 사진',n:'하카타 키타로스시',j:'博多 喜多郎寿し 天神',y:5000,f:'초밥과 회에 사케',a:'텐진미나미역 도보 2분'}];
+{id:'kitaro',im:'sushi',cap:'참고 사진',n:'하카타 키타로스시',j:'博多 喜多郎寿し 天神',y:5000,f:'초밥과 회에 사케',a:'텐진미나미역 도보 2분'},
+{id:'yamachan',im:'yatai',cap:'근처 나카스 포장마차',n:'나가하마 야타이 야마짱',j:'長浜屋台 やまちゃん 中洲店',y:3000,f:'꼬치, 회, 마무리 라멘',a:'나카스'}].sort((a,b)=>a.y-b.y);
 const HOL='2026-12-31 2027-01-01 2027-01-02 2027-01-03 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23 2027-12-31 2028-01-01 2028-01-02 2028-01-03 2028-01-10 2028-02-11 2028-02-23 2028-03-20 2028-04-29 2028-05-03 2028-05-04 2028-05-05 2028-07-17 2028-08-11 2028-09-18 2028-09-22 2028-10-09 2028-11-03 2028-11-23'.split(' ');
 const PRE={low:{hotel:'candeo',car:'rent',air:'bus',g:['','ryuo','central',''],g3:['','ryuo','nijo','central'],f:['tenjin','ooyama','motsuhiro']},mid:{hotel:'dormy',car:'van',air:'taxi',g:['','nijo','hisayama',''],g3:['','nijo','kokusai','hisayama'],f:['ooyama','bakuro','hana']},top:{hotel:'miyako',car:'van',air:'taxi',g:['','uchino','chikushino',''],g3:['','uchino','nijo','chikushino'],f:['hana','bakuro','ooyama']}};
 const by=(L,id)=>L.find(x=>x.id===id),KEY='fukuoka-golf-4c';
@@ -115,7 +159,7 @@ const SUN=i=>{if(!S.date)return 1439;try{const d=dt(i),t=SunCalc.getTimes(new Da
 function calc(){
  const N=S.nights,D=N+1,h=(by(H,S.hotel)||H0),L=[],add=(key,grp,n,sub,v,links,p)=>{const r=S.real[key];L.push({key,grp,n,sub,v:r>0?r:v,est:v,links:links||[],p})};
  if(S.out||S.back)add('flight','항공','부산-후쿠오카 항공권','왕복 4명, '+[S.out,S.back].filter(Boolean).join(' / '),num(S.flight)*4,[['트립닷컴','https://kr.trip.com/flights/airport-pus-fuk/']]);
- if(h.id)add('hotel-'+h.id+'-'+N,'숙소',h.n,'2인실 2개, '+N+'박',h.w*2*N,[['트립닷컴',h.u]]);
+ if(h.id)add('hotel-'+h.id+'-'+N,'숙소',h.n,'2인실 2개, '+N+'박',h.w*2*N,[[h.u.includes('trip.com')?'트립닷컴':'호텔',h.u]]);
  let gd=[];
  for(let i=0;i<D;i++){const c=by(C,S.g[i]);if(!c)continue;gd.push(i);add('golf-'+i+'-'+c.id,'골프',c.n,lab(i)+', 4명',kr((fee(c,i)*4)+num(S.clubs)*3300),glinks(c),{c,i})}
  const tr=gd.filter(i=>S.car==='train'&&RAIL[S.g[i]]),ch=S.car?gd.filter(i=>!tr.includes(i)):[],k=S.car==='train'?CAR.van:CAR[S.car],n=ch.length,ten=h.a==='텐진';
@@ -210,18 +254,18 @@ function draw(){
  // 첫 화면
   const cd=(at,im,t,u,p,tag='button')=>`<${tag} class="pt" ${at}><img loading="lazy" decoding="async" src="img/s/${im}.webp" alt=""><b>${t}</b><span>${u}</span>${p?`<span class="n">${p}</span>`:''}</${tag}>`,rx=(t,u,v,L,k)=>`<section class="rx${k||''}"><div class="rh"><h2>${t}</h2><span class="mut">${u}</span><button ${v}>전체</button></div><div class="rl">${L.join('')}</div></section>`,rate=c=>GD[c.id].t||c.star,pk=(L,I)=>I.map(id=>by(L,id));
  const HT0=rx('추천 골프장','평일 1인','data-v="golf"',C.filter(c=>c.id!=='dazaifu').sort((a,b)=>rate(b)-rate(a)||a.min-b.min).slice(0,6).map(c=>cd(`data-d="c:${c.id}"`,c.id,c.n,`★${rate(c).toFixed(1)} ${c.f}`,kw(c.wd))),' g')
- +rx('추천 맛집','1인','data-v="food" data-t="f"',pk(F,['ooyama','bakuro','yamanaka','tenjin']).map(x=>cd(`data-d="f:${x.id}"`,x.im,x.n,x.f,kw(x.y))))
- +rx('추천 술집','1인','data-v="food" data-t="b"',pk(B,['maruya','tora','kitaro','kakuya']).map(x=>cd(`data-d="b:${x.id}"`,x.im,x.n,x.f,kw(x.y))))
- +rx('추천 숙소','1인 1박','data-v="stay"',pk(H,['miyako','dormy','croom','candeo']).map(x=>cd(`data-d="h:${x.id}"`,x.im,x.n,x.f,won(x.w/2))))
+ +rx('추천 맛집','1인','data-v="food" data-t="f"',pk(F,['ooyama','unagi','bakuro','tetsunabe','ippudo','hirao','yamanaka','tenjin']).map(x=>cd(`data-d="f:${x.id}"`,x.im,x.n,x.f,kw(x.y))))
+ +rx('추천 술집','1인','data-v="food" data-t="b"',pk(B,['maruya','yamachan','tora','kitaro','kakuya']).map(x=>cd(`data-d="b:${x.id}"`,x.im,x.n,x.f,kw(x.y))))
+ +rx('추천 숙소','1인 1박','data-v="stay"',pk(H,['miyako','okura','grand','dormy','croom','candeo','mgnakasu','blossom']).map(x=>cd(`data-d="h:${x.id}"`,x.im,x.n,x.f,won(x.w/2))))
  +rx('추천 관광','','data-v="near" data-t="t"',['tower','ohori','tenmangu','futami','kushida','nanzoin'].map(im=>SE.find(x=>x.im===im)).map(x=>cd(`target="_blank" rel="noopener" href="${Q(x.j)}"`,x.im,x.n,x.f,'','a')));
  if(HM!==HT0){HM=HT0;$('g3').innerHTML=HT0}
  // 상세
- const dv=()=>{if(!V.d)return;TB.d=TB.d||'a';const [k,id]=V.d.split(':'),x=by({c:C,h:H,f:F,b:B}[k],id);if(!x)return;const bk='<button class="back" id="bk" aria-label="목록으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>',hd=(im,cap)=>`<figure class="dp">${bk}<span class="n dt"><small>1인</small>${won(T/4)}</span>${im?`<img src="img/${im}.jpg" alt="${x.n}">`:`<span class="ti" lang="ja">${x.t}</span>`}${cap?`<figcaption>${cap}</figcaption>`:''}<span class="n dn">${sib().indexOf(V.d)+1} / ${sib().length}</span></figure>`;
-  const top=$('v-d').querySelector('.sc')?.scrollTop||0,same=$('v-d').dataset.k===V.d;$('v-d').dataset.k=V.d;
+ const dv=()=>{if(!V.d)return;TB.d=TB.d||'a';const [k,id]=V.d.split(':'),x=by({c:C,h:H,f:F,b:B}[k],id);if(!x)return;const bk='<button class="back" id="bk" aria-label="목록으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>',hd=(im,cap)=>`<figure class="dp">${bk}<span class="n dt"><small>1인</small>${won(T/4)}</span><div class="dps">${[[im,cap],...(PH[id]||[])].map(([p,t],i)=>`<div><img${i?' loading="lazy"':''} src="img/${p}.jpg" alt="${x.n}${t?' '+t:''}">${t?`<figcaption>${t}</figcaption>`:''}</div>`).join('')}</div>${PH[id]?`<span class="dpn">${[0,...PH[id]].map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`:''}<span class="n dn">${sib().indexOf(V.d)+1} / ${sib().length}</span></figure>`;
+  const top=$('v-d').querySelector('.sc')?.scrollTop||0,same=$('v-d').dataset.k===V.d,left=$('v-d').querySelector('.dps')?.scrollLeft||0;$('v-d').dataset.k=V.d;
   $('v-d').innerHTML=k==='c'?hd(x.id)+`<div class="tabs" id="tb-d">${[['a','코스'],['b','시설·준비'],['c','평점']].map(([t,n])=>`<button data-tb="d" data-t="${t}" aria-pressed="${TB.d===t}">${n}</button>`).join('')}</div><div class="sc" data-p="d-a"><div class="dh"><div><h2>${x.n}</h2><p class="mut" style="text-align:left">${x.y}</p></div><p class="mut">공항 ${x.min}분<br>${x.h}홀${x.star?' ★'+x.star.toFixed(1):''}</p></div><div class="pp nk"><p><span class="mut">평일 1인</span><b class="n">${yen(x.wd)}</b><b class="w">${kw(x.wd)}</b><span class="mut">4인 ${won(kr(x.wd*4))}</span></p><p><span class="mut">주말 1인</span><b class="n">${yen(x.we)}</b><b class="w">${kw(x.we)}</b><span class="mut">4인 ${won(kr(x.we*4))}</span></p></div><p>${x.f}. ${x.d}</p><ul class="ho">${x.k.map(t=>`<li>${t}</li>`).join('')}</ul>${x.x?`<p class="mut">${x.x}</p>`:''}</div><div class="sc" data-p="d-b"><dl class="fa">${GD[x.id].f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div><dt>전화</dt><dd>${x.tel}</dd></div></dl></div><div class="sc" data-p="d-c">${(GD[x.id].r||[]).map((v,i)=>`<div class="rb"><span>${RL[i]}</span><i style="--w:${v*20}%"></i><span class="n">${v.toFixed(1)}</span></div>`).join('')}${GD[x.id].r?'':`<p class="n" style="font-size:44px;line-height:1">★ ${GD[x.id].t.toFixed(1)}</p>`}<p class="mut">${GD[x.id].r?'자란':'라쿠텐'} 후기 ${GD[x.id].n}건</p><p class="pm">${GD[x.id].g}</p><p class="pm m">${GD[x.id].b}</p></div><div class="act"><div class="row fill">${Array.from({length:D},(_,i)=>`<button data-cg="${x.id}" data-i="${i}" aria-pressed="${S.g[i]===x.id}">${i+1}일차</button>`).join('')}</div><div class="row fill"><button class="btn go" data-hw="${x.id}">예약하기</button><a class="btn" target="_blank" rel="noopener" href="${NAV(x.j,'driving')}">길안내</a><button data-qrs="${x.n}" data-u="${Q(x.j)}">QR</button></div></div>`
-  :k==='h'?hd(x.im,x.cap)+`<div class="sc"><h2>${x.n}</h2><p class="mut">${x.f}</p><div class="pp nk"><p><span class="mut">1인 1박</span><b class="n">${won(x.w/2)}</b></p><p><span class="mut">4인 ${N}박</span><b class="n">${won(x.w*2*N)}</b></p></div><p>${x.a==='텐진'?'공항버스 30분, 500엔':'공항버스 15분, 400엔 (하카타역)'}</p><p>${x.ad}</p><p>${x.ph}</p></div><div class="act"><button data-h="${x.id}" aria-pressed="${x.id===S.hotel}">${x.id===S.hotel?'선택됨':'이 숙소로 선택'}</button><div class="row fill"><a class="btn go" target="_blank" rel="noopener" href="${x.u}">트립닷컴 예약</a><a class="btn" target="_blank" rel="noopener" href="${DIR(APT,x.j)}">길찾기</a><button data-qrs="${x.n}" data-u="${Q(x.j)}">QR</button></div></div>`
+  :k==='h'?hd(x.im,x.cap)+`<div class="sc"><h2>${x.n}</h2><p class="mut">${x.f}</p><div class="pp nk"><p><span class="mut">1인 1박</span><b class="n">${won(x.w/2)}</b></p><p><span class="mut">4인 ${N}박</span><b class="n">${won(x.w*2*N)}</b></p></div><p>${x.a==='텐진'?'공항버스 30분, 500엔':'공항버스 15분, 400엔 (하카타역)'}</p><p>${x.ad}</p><p>${x.ph}</p></div><div class="act"><button data-h="${x.id}" aria-pressed="${x.id===S.hotel}">${x.id===S.hotel?'선택됨':'이 숙소로 선택'}</button><div class="row fill"><a class="btn go" target="_blank" rel="noopener" href="${x.u}">${x.u.includes('trip.com')?'트립닷컴 예약':'호텔 예약'}</a><a class="btn" target="_blank" rel="noopener" href="${DIR(APT,x.j)}">길찾기</a><button data-qrs="${x.n}" data-u="${Q(x.j)}">QR</button></div></div>`
   :hd(x.im,x.cap||'참고 사진')+`<div class="sc"><h2>${x.n}</h2><p class="mut">${x.f}</p><div class="pp nk"><p><span class="mut">1인</span><b class="n">${yen(x.y)}</b><b class="w">${kw(x.y)}</b></p><p><span class="mut">4인</span><b class="n">${yen(x.y*4)}</b><b class="w">${kw(x.y*4)}</b></p></div><p>${FD[x.id].d}</p><ul class="mn">${FD[x.id].m.map(t=>`<li>${t}</li>`).join('')}</ul><dl class="fa"><div><dt>위치</dt><dd>${x.a}</dd></div>${FD[x.id].f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div><dt>간판</dt><dd lang="ja">${x.j}</dd></div></dl></div><div class="act"><div class="row fill">${Array.from({length:N},(_,i)=>`<button data-cf="${x.id}" data-k="${k}" data-i="${i}" aria-pressed="${S[k][i]===x.id}">${i+1}일차 ${k==='f'?'저녁':'2차'}</button>`).join('')}</div><div class="row fill">${x.u?`<a class="btn go" target="_blank" rel="noopener" href="${x.u}">예약·메뉴</a>`:''}<a class="btn${x.u?'':' go'}" target="_blank" rel="noopener" href="${Q(x.j)}">지도·메뉴</a><a class="btn" target="_blank" rel="noopener" href="${NAV(x.j,'transit')}">길안내</a><button data-qrs="${x.n}" data-u="${Q(x.j)}">QR</button></div></div>`;
-  if(k==='c')pane('d');if(same)$('v-d').querySelector('.sc').scrollTop=top};
+  if(k==='c')pane('d');if(same){$('v-d').querySelector('.sc').scrollTop=top;$('v-d').querySelector('.dps').scrollLeft=left}};
  dv();
  document.querySelectorAll('[data-pre]').forEach(e=>{const p=PRE[e.dataset.pre],g=N===3?p.g3:N===1?['',p.g[2]]:p.g;e.setAttribute('aria-pressed',S.hotel===p.hotel&&S.car===p.car&&S.air===p.air&&Array.from({length:D},(_,i)=>(S.g[i]||'')===(g[i]||'')).every(Boolean)&&S.f.slice(0,N).join()===p.f.slice(0,N).join())});
  const BL=L.filter(x=>x.links.length);const DN=BL.filter(x=>S.ok[x.key]).length+' / '+BL.length;$('done').textContent=BL.length?DN:'';
@@ -255,11 +299,13 @@ function show(top){const A0=$('app');A0.classList.toggle('home',V.v==='home');A0
  if(top&&!V.d)$('v-'+V.v).querySelectorAll('.sc').forEach(e=>e.scrollTop=0);menu();if(V.v==='map'&&!V.d)drawMap();const t=$('tb-'+V.v)?.querySelector('[aria-pressed=true]');if(t)t.scrollIntoView({inline:'center',block:'nearest'})}
 function nav(v,d,t){if(t!=null)TB[v]=t;const ch=V.v!==v||V.d!==(d||'');V={v,d:d||''};if(ch)try{history.pushState({...V,t:TB[v]},'')}catch(e){}if(d)TB.d='a';draw();show(!d);if(d)$('v-d').querySelector('.sc').scrollTop=0}
 addEventListener('popstate',e=>{const s=e.state;V=s&&s.v?{v:s.v,d:s.d||''}:{v:'home',d:''};if(s&&s.t)TB[V.v]=s.t;draw();show()});
+$('v-d').addEventListener('scroll',e=>{const t=e.target;if(t.className==='dps')t.parentNode.querySelectorAll('.dpn i').forEach((d,i)=>d.classList.toggle('on',i===Math.round(t.scrollLeft/t.clientWidth)))},true);
+$('v-d').addEventListener('click',e=>{const t=e.target.closest('.dps');if(t&&t.children.length>1)t.scrollTo({left:t.scrollLeft>t.scrollWidth-t.clientWidth*1.5?0:t.scrollLeft+t.clientWidth,behavior:'smooth'})});
 const sib=()=>[...document.querySelectorAll('#'+({c:'courses',h:'hotels',f:'foods',b:'bars-l'})[V.d[0]]+' [data-d]')].map(e=>e.dataset.d);
 const step=n=>{if(V.d){const L=sib(),d=L[L.indexOf(V.d)+n];if(!d)return;V={...V,d};try{history.replaceState({...V,t:TB[V.v]},'')}catch(e){}draw();$('v-d').querySelector('.sc').scrollTop=0;return}
  const B=[...document.querySelectorAll(`#v-${V.v} .tabs button`)],x=B[B.findIndex(b=>b.getAttribute('aria-pressed')==='true')+n];if(x)x.click()};
 $('v-home').addEventListener('scroll',e=>$('app').classList.toggle('dn1',e.target.scrollTop>110),{passive:true});
-let t0;$('app').addEventListener('touchstart',e=>{const t=e.touches[0];t0=e.touches.length>1||t.clientX<28||e.target.closest('.tabs,input,select,#menu')?null:[t.clientX,t.clientY]},{passive:true});
+let t0;$('app').addEventListener('touchstart',e=>{const t=e.touches[0];t0=e.touches.length>1||t.clientX<28||e.target.closest('.tabs,input,select,#menu,.dps,.rl')?null:[t.clientX,t.clientY]},{passive:true});
 $('app').addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],x=t.clientX-t0[0],y=t.clientY-t0[1];t0=null;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))step(x<0?1:-1)},{passive:true});
 const mo=o=>{if(o&&!MI){MI=1;menu()}$('app').classList.toggle('open',o);if(!o&&$('q')?.value)find('');$('mb').setAttribute('aria-expanded',o);(o?$('mx'):$('mb')).focus({preventScroll:true})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if($('app').classList.contains('open'))mo(false);else if(V.d)nav(V.v)}});

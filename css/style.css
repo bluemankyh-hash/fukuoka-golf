@@ -186,3 +186,5 @@ button[aria-pressed=true]{background:color-mix(in srgb,var(--on) 12%,var(--bg));
 .rl .pt{flex:0 0 42%;scroll-snap-align:start;gap:0}.rx.g .pt{flex-basis:66%}.rl .pt img{height:104px;aspect-ratio:auto}.rx.g .pt img{height:148px}
 .rl .pt b{font-size:15px;margin-top:7px}.rx.g .pt b{font-size:17px}.rl .pt b,.rl .pt span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rl .pt span{font-size:13px;color:var(--mut)}.rl .pt .n{font-size:21px;color:var(--ink);line-height:1.2}
 .rx{content-visibility:auto;contain-intrinsic-size:auto 200px}
+.dps{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.dps::-webkit-scrollbar{display:none}.dps>div{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.dpn{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}.dpn i{width:6px;height:6px;border-radius:50%;background:#ffffff80;box-shadow:0 0 2px #0008}.dpn i.on{background:#fff}
